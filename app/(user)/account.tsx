@@ -198,7 +198,7 @@ export default function AccountScreen() {
           <UpdateEmailForm />
         </Section>
 
-        <Button variant="destructive" loading={isLoggingOut} onPress={confirmLogout}>
+        <Button variant="destructive" icon="log-out-outline" loading={isLoggingOut} onPress={confirmLogout}>
           Sign Out
         </Button>
       </ScrollView>

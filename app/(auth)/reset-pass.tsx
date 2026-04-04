@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { useForm, Controller } from "react-hook-form";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 
 import { useResetPass } from "@/hooks/use-account";
 import { validateIdentifier } from "@/utils";
@@ -66,7 +67,7 @@ export default function ResetPassScreen() {
                   error={errors.password?.message}
                 />
                 <Pressable className="absolute right-3 top-3" onPress={() => setShowPass((p) => !p)}>
-                  <Text className="text-gray-400 text-sm">{showPass ? "Hide" : "Show"}</Text>
+                  <Ionicons name={showPass ? "eye-off-outline" : "eye-outline"} size={18} color="#9ca3af" />
                 </Pressable>
               </View>
             )}

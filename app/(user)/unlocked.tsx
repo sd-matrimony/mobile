@@ -1,6 +1,7 @@
 import { View, Text, FlatList, ActivityIndicator, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Link } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
 import { useUnlockedProfiles } from "@/hooks/use-user";
 
@@ -9,7 +10,7 @@ function UnlockedCard({ user }: { user: Partial<userT> }) {
     <Link href={`/(user)/profile/${user._id}`} asChild>
       <Pressable className="flex-row items-center bg-white rounded-xl p-4 mb-3 border border-gray-100 shadow-sm active:bg-gray-50">
         <View className="w-14 h-14 rounded-full bg-green-100 mr-4 items-center justify-center">
-          <Text className="text-xl">🔓</Text>
+          <Ionicons name="lock-open" size={22} color="#4ade80" />
         </View>
         <View className="flex-1">
           <Text className="font-semibold text-gray-900 text-base" numberOfLines={1}>
@@ -19,7 +20,7 @@ function UnlockedCard({ user }: { user: Partial<userT> }) {
             {user.contactDetails?.mobile ?? "Contact unlocked"}
           </Text>
         </View>
-        <Text className="text-gray-300 text-lg">›</Text>
+        <Ionicons name="chevron-forward" size={18} color="#d1d5db" />
       </Pressable>
     </Link>
   );

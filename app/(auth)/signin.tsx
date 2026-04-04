@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable } from "react-native";
 import { useForm, Controller } from "react-hook-form";
 import { Link } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 
 import { useLogin } from "@/hooks/use-account";
 import { validateIdentifier } from "@/utils";
@@ -69,7 +70,7 @@ export default function SigninScreen() {
                   className="absolute right-3 top-3"
                   onPress={() => setShowPass((p) => !p)}
                 >
-                  <Text className="text-gray-400 text-sm">{showPass ? "Hide" : "Show"}</Text>
+                  <Ionicons name={showPass ? "eye-off-outline" : "eye-outline"} size={18} color="#9ca3af" />
                 </Pressable>
               </View>
             )}

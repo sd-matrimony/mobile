@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable, Alert } from "react-native";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 
 import { signupSchema, type SignupInput } from "@/utils/user-schema";
 import { filterObj, validateIdentifier } from "@/utils";
@@ -208,7 +209,7 @@ export default function SignupScreen() {
                   error={errors.password?.message}
                 />
                 <Pressable className="absolute right-3 top-3" onPress={() => setShowPass((p) => !p)}>
-                  <Text className="text-gray-400 text-sm">{showPass ? "Hide" : "Show"}</Text>
+                  <Ionicons name={showPass ? "eye-off-outline" : "eye-outline"} size={18} color="#9ca3af" />
                 </Pressable>
               </View>
             )}

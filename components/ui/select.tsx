@@ -7,6 +7,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 export type SelectOption = {
   label: string;
@@ -58,7 +59,7 @@ export function Select({
         >
           {selected ? selected.label : placeholder}
         </Text>
-        <Text className="text-gray-400 ml-2">▾</Text>
+        <Ionicons name="chevron-down" size={16} color="#9ca3af" />
       </Pressable>
 
       {error && <Text className="text-xs text-red-400 mt-1">{error}</Text>}
@@ -86,7 +87,7 @@ export function Select({
                   {item.label}
                 </Text>
                 {item.value === value && (
-                  <Text className="text-pink-500">✓</Text>
+                  <Ionicons name="checkmark" size={16} color="#ec4899" />
                 )}
               </Pressable>
             )}

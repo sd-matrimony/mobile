@@ -1,6 +1,7 @@
 import { View, Text, ScrollView, Pressable, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, router } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
 import { useUserDetails, useAddLiked, useRemoveLiked, useUnlockProfile, useCurrentPlan } from "@/hooks/use-user";
 import { Button } from "@/components/ui/button";
@@ -61,7 +62,7 @@ export default function ProfileScreen() {
       {/* Header */}
       <View className="flex-row items-center px-4 pt-2 pb-3 bg-white border-b border-gray-100">
         <Pressable onPress={() => router.back()} className="mr-3 p-1">
-          <Text className="text-pink-500 text-base">‹ Back</Text>
+          <Ionicons name="arrow-back" size={22} color="#ec4899" />
         </Pressable>
         <Text className="text-lg font-semibold text-gray-900 flex-1" numberOfLines={1}>
           {user.fullName}
@@ -72,7 +73,7 @@ export default function ProfileScreen() {
         {/* Hero card */}
         <View className="bg-white rounded-2xl p-6 mb-6 border border-gray-100 items-center shadow-sm">
           <View className="w-24 h-24 rounded-full bg-pink-100 items-center justify-center mb-4">
-            <Text className="text-4xl">👤</Text>
+            <Ionicons name="person" size={48} color="#f9a8d4" />
           </View>
           <Text className="text-xl font-bold text-gray-900">{user.fullName}</Text>
           <Text className="text-gray-500 text-sm mt-1">
@@ -84,24 +85,26 @@ export default function ProfileScreen() {
           <View className="flex-row gap-3 mt-5 w-full">
             <Button
               variant="outline"
+              icon="heart-outline"
               className="flex-1"
               loading={isLiking}
               onPress={() => addLiked({ _id: id })}
             >
-              ♥ Like
+              Like
             </Button>
 
             {canViewContact ? (
               <Button
+                icon="lock-open-outline"
                 className="flex-1"
                 loading={isUnlocking}
                 onPress={() => unlockProfile({ _id: id })}
               >
-                🔓 Unlock
+                Unlock
               </Button>
             ) : (
-              <Button variant="outline" className="flex-1" disabled>
-                🔒 Upgrade to unlock
+              <Button variant="outline" icon="lock-closed-outline" className="flex-1" disabled>
+                Upgrade to unlock
               </Button>
             )}
           </View>

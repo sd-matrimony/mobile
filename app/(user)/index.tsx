@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { FlatList, View, Text, ActivityIndicator, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Link } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
 import { useUsersList } from "@/hooks/use-user";
 import { baseUrl, endPoints } from "@/services";
@@ -22,7 +23,7 @@ function UserCard({ user }: { user: Partial<userT> }) {
           {imgUri ? (
             <View className="w-full h-full bg-pink-100" />
           ) : (
-            <Text className="text-2xl">👤</Text>
+            <Ionicons name="person" size={28} color="#9ca3af" />
           )}
         </View>
 
@@ -40,7 +41,7 @@ function UserCard({ user }: { user: Partial<userT> }) {
           </Text>
         </View>
 
-        <Text className="text-gray-300 text-lg">›</Text>
+        <Ionicons name="chevron-forward" size={18} color="#d1d5db" />
       </Pressable>
     </Link>
   );
