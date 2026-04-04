@@ -1,5 +1,7 @@
 import { Text, type TextProps } from "react-native";
 
+import { cn } from "@/lib/utils";
+
 type LabelProps = TextProps & {
   required?: boolean;
 };
@@ -7,7 +9,7 @@ type LabelProps = TextProps & {
 export function Label({ className, required, children, ...props }: LabelProps) {
   return (
     <Text
-      className={`text-sm font-medium text-gray-700 mb-1 ${className ?? ""}`}
+      className={cn("text-sm font-medium text-gray-700 mb-1", className)}
       {...props}
     >
       {children}

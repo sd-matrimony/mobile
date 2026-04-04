@@ -1,6 +1,8 @@
 import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
+import { cn } from "@/lib/utils";
+
 type Variant = "primary" | "outline" | "ghost" | "destructive";
 
 type ButtonProps = PressableProps & {
@@ -47,12 +49,12 @@ export function Button({
 
   return (
     <Pressable
-      className={`
-        flex-row items-center justify-center h-11 px-4 rounded-lg gap-2
-        ${styles.container}
-        ${isDisabled ? "opacity-50" : ""}
-        ${className ?? ""}
-      `}
+      className={cn(
+        "flex-row items-center justify-center h-11 px-4 rounded-lg gap-2",
+        styles.container,
+        isDisabled && "opacity-50",
+        className
+      )}
       disabled={isDisabled}
       {...props}
     >
@@ -60,7 +62,7 @@ export function Button({
         ? <ActivityIndicator size="small" color={styles.iconColor} />
         : icon && <Ionicons name={icon} size={16} color={styles.iconColor} />
       }
-      <Text className={`text-sm ${styles.text}`}>{children}</Text>
+      <Text className={cn("text-sm", styles.text)}>{children}</Text>
     </Pressable>
   );
 }

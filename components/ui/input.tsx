@@ -1,6 +1,8 @@
 import { forwardRef, useState } from "react";
 import { TextInput, View, Text, type TextInputProps } from "react-native";
 
+import { cn } from "@/lib/utils";
+
 type InputProps = TextInputProps & {
   error?: string;
 };
@@ -13,12 +15,12 @@ export const Input = forwardRef<TextInput, InputProps>(
       <View>
         <TextInput
           ref={ref}
-          className={`
-            h-11 px-3 rounded-lg border bg-white text-gray-900 text-sm
-            ${focused ? "border-pink-500" : "border-gray-300"}
-            ${error ? "border-red-400" : ""}
-            ${className ?? ""}
-          `}
+          className={cn(
+            "h-11 px-3 rounded-lg border bg-white text-gray-900 text-sm",
+            focused ? "border-pink-500" : "border-gray-300",
+            error && "border-red-400",
+            className
+          )}
           placeholderTextColor="#9ca3af"
           onFocus={(e) => {
             setFocused(true);

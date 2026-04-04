@@ -1,13 +1,8 @@
 import { useState } from "react";
-import {
-  FlatList,
-  Modal,
-  Pressable,
-  SafeAreaView,
-  Text,
-  View,
-} from "react-native";
+import { FlatList, Modal, Pressable, SafeAreaView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+
+import { cn } from "@/lib/utils";
 
 export type SelectOption = {
   label: string;
@@ -34,7 +29,6 @@ export function Select({
   className,
 }: SelectProps) {
   const [open, setOpen] = useState(false);
-
   const selected = options.find((o) => o.value === value);
 
   function handleSelect(option: SelectOption) {
@@ -46,15 +40,15 @@ export function Select({
     <>
       <Pressable
         onPress={() => !disabled && setOpen(true)}
-        className={`
-          h-11 px-3 rounded-lg border bg-white flex-row items-center justify-between
-          ${error ? "border-red-400" : "border-gray-300"}
-          ${disabled ? "opacity-50" : ""}
-          ${className ?? ""}
-        `}
+        className={cn(
+          "h-11 px-3 rounded-lg border bg-white flex-row items-center justify-between",
+          error ? "border-red-400" : "border-gray-300",
+          disabled && "opacity-50",
+          className
+        )}
       >
         <Text
-          className={`text-sm flex-1 ${selected ? "text-gray-900" : "text-gray-400"}`}
+          className={cn("text-sm flex-1", selected ? "text-gray-900" : "text-gray-400")}
           numberOfLines={1}
         >
           {selected ? selected.label : placeholder}
@@ -80,10 +74,13 @@ export function Select({
             className="max-h-80"
             renderItem={({ item }) => (
               <Pressable
-                className={`px-4 py-3.5 border-b border-gray-50 flex-row items-center justify-between active:bg-pink-50 ${item.value === value ? "bg-pink-50" : ""}`}
+                className={cn(
+                  "px-4 py-3.5 border-b border-gray-50 flex-row items-center justify-between active:bg-pink-50",
+                  item.value === value && "bg-pink-50"
+                )}
                 onPress={() => handleSelect(item)}
               >
-                <Text className={`text-sm ${item.value === value ? "text-pink-600 font-medium" : "text-gray-800"}`}>
+                <Text className={cn("text-sm", item.value === value ? "text-pink-600 font-medium" : "text-gray-800")}>
                   {item.label}
                 </Text>
                 {item.value === value && (

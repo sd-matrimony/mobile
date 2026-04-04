@@ -1,6 +1,8 @@
 import { Pressable, View, Text, type PressableProps } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
+import { cn } from "@/lib/utils";
+
 type CheckboxProps = Omit<PressableProps, "onPress"> & {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
@@ -10,15 +12,15 @@ type CheckboxProps = Omit<PressableProps, "onPress"> & {
 export function Checkbox({ checked, onCheckedChange, label, className, ...props }: CheckboxProps) {
   return (
     <Pressable
-      className={`flex-row items-center gap-2 ${className ?? ""}`}
+      className={cn("flex-row items-center gap-2", className)}
       onPress={() => onCheckedChange(!checked)}
       {...props}
     >
       <View
-        className={`
-          w-5 h-5 rounded border-2 items-center justify-center
-          ${checked ? "bg-pink-500 border-pink-500" : "bg-white border-gray-300"}
-        `}
+        className={cn(
+          "w-5 h-5 rounded border-2 items-center justify-center",
+          checked ? "bg-pink-500 border-pink-500" : "bg-white border-gray-300"
+        )}
       >
         {checked && <Ionicons name="checkmark" size={13} color="#fff" />}
       </View>
