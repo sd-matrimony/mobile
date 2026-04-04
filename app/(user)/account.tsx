@@ -1,0 +1,207 @@
+import { useState } from "react";
+import { View, Text, ScrollView, Pressable, Alert } from "react-native";
+import { useForm, Controller } from "react-hook-form";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { useUserDetailsMini, useLogout, useUpdatePassword, useUpdateMobile, useUpdateEmail } from "@/hooks/use-account";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <View className="mb-6">
+      <Text className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">{title}</Text>
+      <View className="bg-white rounded-xl border border-gray-100 px-4 py-4 gap-4">
+        {children}
+      </View>
+    </View>
+  );
+}
+
+function UpdatePasswordForm() {
+  const [show, setShow] = useState(false);
+  const { isPending, mutate } = useUpdatePassword();
+
+  const { control, handleSubmit, reset, formState: { errors } } = useForm<{
+    oldPassword: string;
+    newPassword: string;
+  }>({
+    defaultValues: { oldPassword: "", newPassword: "" },
+  });
+
+  const onSubmit = (data: { oldPassword: string; newPassword: string }) => {
+    mutate(data, { onSuccess: () => reset() });
+  };
+
+  return (
+    <View>
+      <Pressable onPress={() => setShow((p) => !p)}>
+        <Text className="text-pink-500 font-medium text-sm">{show ? "Cancel" : "Change Password"}</Text>
+      </Pressable>
+
+      {show && (
+        <View className="mt-4 gap-4">
+          <View>
+            <Label required>Current Password</Label>
+            <Controller
+              control={control}
+              name="oldPassword"
+              rules={{ required: "Required" }}
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value} onChangeText={onChange} onBlur={onBlur} secureTextEntry error={errors.oldPassword?.message} />
+              )}
+            />
+          </View>
+          <View>
+            <Label required>New Password</Label>
+            <Controller
+              control={control}
+              name="newPassword"
+              rules={{ required: "Required", minLength: { value: 8, message: "Min 8 characters" } }}
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value} onChangeText={onChange} onBlur={onBlur} secureTextEntry error={errors.newPassword?.message} />
+              )}
+            />
+          </View>
+          <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+            Update Password
+          </Button>
+        </View>
+      )}
+    </View>
+  );
+}
+
+function UpdateMobileForm() {
+  const [show, setShow] = useState(false);
+  const { isPending, mutate } = useUpdateMobile();
+
+  const { control, handleSubmit, reset, formState: { errors } } = useForm<{ mobile: string }>({
+    defaultValues: { mobile: "" },
+  });
+
+  const onSubmit = (data: { mobile: string }) => {
+    mutate(data, { onSuccess: () => { reset(); setShow(false); } });
+  };
+
+  return (
+    <View>
+      <Pressable onPress={() => setShow((p) => !p)}>
+        <Text className="text-pink-500 font-medium text-sm">{show ? "Cancel" : "Change Mobile"}</Text>
+      </Pressable>
+
+      {show && (
+        <View className="mt-4 gap-4">
+          <View>
+            <Label required>New Mobile Number</Label>
+            <Controller
+              control={control}
+              name="mobile"
+              rules={{ required: "Required", pattern: { value: /^\d{10}$/, message: "Must be 10 digits" } }}
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value} onChangeText={onChange} onBlur={onBlur} keyboardType="phone-pad" maxLength={10} error={errors.mobile?.message} />
+              )}
+            />
+          </View>
+          <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+            Update Mobile
+          </Button>
+        </View>
+      )}
+    </View>
+  );
+}
+
+function UpdateEmailForm() {
+  const [show, setShow] = useState(false);
+  const { isPending, mutate } = useUpdateEmail();
+
+  const { control, handleSubmit, reset, formState: { errors } } = useForm<{ email: string }>({
+    defaultValues: { email: "" },
+  });
+
+  const onSubmit = (data: { email: string }) => {
+    mutate(data, { onSuccess: () => { reset(); setShow(false); } });
+  };
+
+  return (
+    <View>
+      <Pressable onPress={() => setShow((p) => !p)}>
+        <Text className="text-pink-500 font-medium text-sm">{show ? "Cancel" : "Change Email"}</Text>
+      </Pressable>
+
+      {show && (
+        <View className="mt-4 gap-4">
+          <View>
+            <Label required>New Email</Label>
+            <Controller
+              control={control}
+              name="email"
+              rules={{ required: "Required", pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Invalid email" } }}
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value} onChangeText={onChange} onBlur={onBlur} autoCapitalize="none" keyboardType="email-address" error={errors.email?.message} />
+              )}
+            />
+          </View>
+          <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+            Update Email
+          </Button>
+        </View>
+      )}
+    </View>
+  );
+}
+
+export default function AccountScreen() {
+  const { data: user } = useUserDetailsMini();
+  const { isPending: isLoggingOut, mutate: logout } = useLogout();
+
+  function confirmLogout() {
+    Alert.alert("Sign out", "Are you sure you want to sign out?", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Sign out", style: "destructive", onPress: () => logout() },
+    ]);
+  }
+
+  return (
+    <SafeAreaView className="flex-1 bg-gray-50">
+      <View className="px-4 pt-4 pb-2 bg-white border-b border-gray-100">
+        <Text className="text-2xl font-bold text-gray-900">Account</Text>
+      </View>
+
+      <ScrollView className="flex-1 px-4 pt-6" contentContainerClassName="pb-12">
+        <Section title="Profile">
+          <View>
+            <Text className="text-xs text-gray-400 mb-0.5">Name</Text>
+            <Text className="text-gray-900 font-medium">{user?.fullName ?? "—"}</Text>
+          </View>
+          <View>
+            <Text className="text-xs text-gray-400 mb-0.5">Email</Text>
+            <Text className="text-gray-900">{user?.email ?? "—"}</Text>
+          </View>
+          <View>
+            <Text className="text-xs text-gray-400 mb-0.5">Mobile</Text>
+            <Text className="text-gray-900">{user?.contactDetails?.mobile ?? "—"}</Text>
+          </View>
+          <View>
+            <Text className="text-xs text-gray-400 mb-0.5">Plan</Text>
+            <Text className="text-gray-900 capitalize">{user?.currentPlan?.subscribedTo ?? "—"}</Text>
+          </View>
+        </Section>
+
+        <Section title="Security">
+          <UpdatePasswordForm />
+          <View className="border-t border-gray-100" />
+          <UpdateMobileForm />
+          <View className="border-t border-gray-100" />
+          <UpdateEmailForm />
+        </Section>
+
+        <Button variant="destructive" loading={isLoggingOut} onPress={confirmLogout}>
+          Sign Out
+        </Button>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}

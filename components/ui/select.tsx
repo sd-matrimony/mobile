@@ -1,0 +1,98 @@
+import { useState } from "react";
+import {
+  FlatList,
+  Modal,
+  Pressable,
+  SafeAreaView,
+  Text,
+  View,
+} from "react-native";
+
+export type SelectOption = {
+  label: string;
+  value: string;
+};
+
+type SelectProps = {
+  options: SelectOption[];
+  value?: string;
+  onValueChange: (value: string) => void;
+  placeholder?: string;
+  error?: string;
+  disabled?: boolean;
+  className?: string;
+};
+
+export function Select({
+  options,
+  value,
+  onValueChange,
+  placeholder = "Select an option",
+  error,
+  disabled = false,
+  className,
+}: SelectProps) {
+  const [open, setOpen] = useState(false);
+
+  const selected = options.find((o) => o.value === value);
+
+  function handleSelect(option: SelectOption) {
+    onValueChange(option.value);
+    setOpen(false);
+  }
+
+  return (
+    <>
+      <Pressable
+        onPress={() => !disabled && setOpen(true)}
+        className={`
+          h-11 px-3 rounded-lg border bg-white flex-row items-center justify-between
+          ${error ? "border-red-400" : "border-gray-300"}
+          ${disabled ? "opacity-50" : ""}
+          ${className ?? ""}
+        `}
+      >
+        <Text
+          className={`text-sm flex-1 ${selected ? "text-gray-900" : "text-gray-400"}`}
+          numberOfLines={1}
+        >
+          {selected ? selected.label : placeholder}
+        </Text>
+        <Text className="text-gray-400 ml-2">▾</Text>
+      </Pressable>
+
+      {error && <Text className="text-xs text-red-400 mt-1">{error}</Text>}
+
+      <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
+        <Pressable className="flex-1 bg-black/40" onPress={() => setOpen(false)} />
+        <SafeAreaView className="bg-white rounded-t-2xl">
+          <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
+            <Text className="text-base font-semibold text-gray-900">Select</Text>
+            <Pressable onPress={() => setOpen(false)}>
+              <Text className="text-pink-500 font-medium">Done</Text>
+            </Pressable>
+          </View>
+
+          <FlatList
+            data={options}
+            keyExtractor={(item) => String(item.value)}
+            className="max-h-80"
+            renderItem={({ item }) => (
+              <Pressable
+                className={`px-4 py-3.5 border-b border-gray-50 flex-row items-center justify-between active:bg-pink-50 ${item.value === value ? "bg-pink-50" : ""}`}
+                onPress={() => handleSelect(item)}
+              >
+                <Text className={`text-sm ${item.value === value ? "text-pink-600 font-medium" : "text-gray-800"}`}>
+                  {item.label}
+                </Text>
+                {item.value === value && (
+                  <Text className="text-pink-500">✓</Text>
+                )}
+              </Pressable>
+            )}
+          />
+        </SafeAreaView>
+      </Modal>
+    </>
+  );
+}
