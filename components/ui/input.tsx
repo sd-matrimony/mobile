@@ -16,11 +16,12 @@ export const Input = forwardRef<TextInput, InputProps>(
         <TextInput
           ref={ref}
           className={cn(
-            "h-11 px-3 rounded-lg border bg-white text-gray-900 text-sm",
+            "h-11 rounded-lg border bg-white text-gray-900 text-sm",
             focused ? "border-pink-500" : "border-gray-300",
             error && "border-red-400",
             className
           )}
+          style={{ paddingHorizontal: 12 }}
           placeholderTextColor="#9ca3af"
           onFocus={(e) => {
             setFocused(true);

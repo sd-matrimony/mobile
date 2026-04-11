@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FlatList, Modal, Pressable, SafeAreaView, Text, View } from "react-native";
+import { FlatList, Modal, Pressable, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 import { cn } from "@/lib/utils";
@@ -60,7 +61,7 @@ export function Select({
 
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
         <Pressable className="flex-1 bg-black/40" onPress={() => setOpen(false)} />
-        <SafeAreaView className="bg-white rounded-t-2xl">
+        <SafeAreaView style={{ backgroundColor: "#ffffff", borderTopLeftRadius: 16, borderTopRightRadius: 16 }}>
           <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
             <Text className="text-base font-semibold text-gray-900">Select</Text>
             <Pressable onPress={() => setOpen(false)}>
