@@ -1,6 +1,7 @@
 import { View, Text, ScrollView, Pressable, ActivityIndicator } from "react-native"
 import { useLocalSearchParams, router } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
+import { Image } from "expo-image"
 
 import { useUserDetails, useAddLiked, useUnlockProfile, useCurrentPlan } from "@/hooks/use-user"
 import { Button } from "@/components/ui/button"
@@ -52,6 +53,7 @@ function ProfileScreen() {
     )
   }
 
+  const imgUri = user?.profileImg ?? null
   const age = user.dob ? getAge(user.dob) : null
   const canViewContact = plan && plan.unlockedCount > 0
 
@@ -68,9 +70,18 @@ function ProfileScreen() {
 
       <ScrollView className="flex-1 bg-white" contentContainerClassName="px-4 pt-6 pb-12">
         <View className="rounded-2xl p-6 mb-6 border border-gray-100 items-center shadow-sm">
-          <View className="w-24 h-24 rounded-full bg-pink-100 items-center justify-center mb-4">
-            <Ionicons name="person" size={48} color="#f9a8d4" />
-          </View>
+          {imgUri ? (
+            <Image
+              source={{ uri: imgUri }}
+              style={{ width: 96, height: 96 }}
+              contentFit="cover"
+            />
+          ) : (
+            <View className="w-24 h-24 rounded-full bg-pink-100 items-center justify-center mb-4">
+              <Ionicons name="person" size={48} color="#f9a8d4" />
+            </View>
+          )}
+
           <Text className="text-xl font-bold text-gray-900">{user.fullName}</Text>
           <Text className="text-gray-500 text-sm mt-1">
             {[age ? `${age} yrs` : null, user.gender, user.maritalStatus]

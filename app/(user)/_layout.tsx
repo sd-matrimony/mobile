@@ -2,7 +2,7 @@ import { Redirect, Stack } from "expo-router"
 
 import { getToken } from "@/utils/storage"
 
-function UserLayout() {
+export default function UserLayout() {
   const token = getToken()
 
   if (!token) {
@@ -11,5 +11,3 @@ function UserLayout() {
 
   return <Stack screenOptions={{ headerShown: false }} />
 }
-
-export default UserLayout
