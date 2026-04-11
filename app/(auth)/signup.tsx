@@ -42,6 +42,7 @@ function SectionHeader({ title }: { title: string }) {
 
 function SignupScreen() {
   const [showPass, setShowPass] = useState(false)
+  const [isMini, setIsMini] = useState(true)
 
   const { isPending, mutate } = useSignup()
   const { mutateAsync: checkExists } = useIsExists()
@@ -262,15 +263,17 @@ function SignupScreen() {
         />
       </View>
 
-      <View className="mb-6">
-        <Controller
-          control={control}
-          name="hasDisability"
-          render={({ field: { onChange, value } }) => (
-            <Checkbox checked={value} onCheckedChange={onChange} label="Has disability" />
-          )}
-        />
-      </View>
+      {!isMini && (
+        <View className="mb-6">
+          <Controller
+            control={control}
+            name="hasDisability"
+            render={({ field: { onChange, value } }) => (
+              <Checkbox checked={value} onCheckedChange={onChange} label="Has disability" />
+            )}
+          />
+        </View>
+      )}
 
       <SectionHeader title="Contact Details" />
 
@@ -292,24 +295,26 @@ function SignupScreen() {
         />
       </View>
 
-      <View className="mb-6">
-        <Label>Address</Label>
-        <Controller
-          control={control}
-          name="contactDetails.address"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
-              value={value ?? ""}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              multiline
-              numberOfLines={3}
-              className="h-auto py-2 min-h-[72px]"
-              error={errors.contactDetails?.address?.message}
-            />
-          )}
-        />
-      </View>
+      {!isMini && (
+        <View className="mb-6">
+          <Label>Address</Label>
+          <Controller
+            control={control}
+            name="contactDetails.address"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input
+                value={value ?? ""}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                multiline
+                numberOfLines={3}
+                className="h-auto py-2 min-h-[72px]"
+                error={errors.contactDetails?.address?.message}
+              />
+            )}
+          />
+        </View>
+      )}
 
       <SectionHeader title="Professional Details" />
 
@@ -368,16 +373,18 @@ function SignupScreen() {
         />
       </View>
 
-      <View className="mb-4">
-        <Label>Company Location</Label>
-        <Controller
-          control={control}
-          name="proffessionalDetails.companyLocation"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
-          )}
-        />
-      </View>
+      {!isMini && (
+        <View className="mb-4">
+          <Label>Company Location</Label>
+          <Controller
+            control={control}
+            name="proffessionalDetails.companyLocation"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
+            )}
+          />
+        </View>
+      )}
 
       <View className="mb-6">
         <Label required>Salary per Month (₹)</Label>
@@ -420,371 +427,385 @@ function SignupScreen() {
         />
       </View>
 
-      <View className="mb-4 flex-row gap-4">
-        <View className="flex-1">
-          <Controller
-            control={control}
-            name="familyDetails.isFatherAlive"
-            render={({ field: { onChange, value } }) => (
-              <Checkbox checked={value} onCheckedChange={onChange} label="Father alive" />
-            )}
-          />
-        </View>
-        <View className="flex-1">
-          <Controller
-            control={control}
-            name="familyDetails.isMotherAlive"
-            render={({ field: { onChange, value } }) => (
-              <Checkbox checked={value} onCheckedChange={onChange} label="Mother alive" />
-            )}
-          />
-        </View>
-      </View>
+      {!isMini && (
+        <>
+          <View className="mb-4 flex-row gap-4">
+            <View className="flex-1">
+              <Controller
+                control={control}
+                name="familyDetails.isFatherAlive"
+                render={({ field: { onChange, value } }) => (
+                  <Checkbox checked={value} onCheckedChange={onChange} label="Father alive" />
+                )}
+              />
+            </View>
+            <View className="flex-1">
+              <Controller
+                control={control}
+                name="familyDetails.isMotherAlive"
+                render={({ field: { onChange, value } }) => (
+                  <Checkbox checked={value} onCheckedChange={onChange} label="Mother alive" />
+                )}
+              />
+            </View>
+          </View>
 
-      <View className="mb-4 flex-row gap-4">
-        <View className="flex-1">
-          <Label>Brothers</Label>
-          <Controller
-            control={control}
-            name="familyDetails.noOfBrothers"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <Input value={String(value ?? 0)} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
-            )}
-          />
-        </View>
-        <View className="flex-1">
-          <Label>Sisters</Label>
-          <Controller
-            control={control}
-            name="familyDetails.noOfSisters"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <Input value={String(value ?? 0)} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
-            )}
-          />
-        </View>
-      </View>
+          <View className="mb-4 flex-row gap-4">
+            <View className="flex-1">
+              <Label>Brothers</Label>
+              <Controller
+                control={control}
+                name="familyDetails.noOfBrothers"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <Input value={String(value ?? 0)} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
+                )}
+              />
+            </View>
+            <View className="flex-1">
+              <Label>Sisters</Label>
+              <Controller
+                control={control}
+                name="familyDetails.noOfSisters"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <Input value={String(value ?? 0)} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
+                )}
+              />
+            </View>
+          </View>
 
-      <View className="mb-6">
-        <Label>Birth Order</Label>
-        <Controller
-          control={control}
-          name="familyDetails.birthOrder"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={String(value ?? 1)} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
-          )}
-        />
-      </View>
-
-      <SectionHeader title="Horoscope Details" />
-
-      <View className="mb-4">
-        <Label>Nakshatra</Label>
-        <Controller
-          control={control}
-          name="vedicHoroscope.nakshatra"
-          render={({ field: { onChange, value } }) => (
-            <Select options={nakshatraOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select nakshatra" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Rasi</Label>
-        <Controller
-          control={control}
-          name="vedicHoroscope.rasi"
-          render={({ field: { onChange, value } }) => (
-            <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select rasi" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Lagna</Label>
-        <Controller
-          control={control}
-          name="vedicHoroscope.lagna"
-          render={({ field: { onChange, value } }) => (
-            <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select lagna" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Dasha Period</Label>
-        <Controller
-          control={control}
-          name="vedicHoroscope.dashaPeriod"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Place of Birth</Label>
-        <Controller
-          control={control}
-          name="vedicHoroscope.placeOfBirth"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Time of Birth (HH:MM)</Label>
-        <Controller
-          control={control}
-          name="vedicHoroscope.timeOfBirth"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="14:30" keyboardType="numbers-and-punctuation" />
-          )}
-        />
-      </View>
-
-      <View className="mb-6">
-        <Label>Dosham</Label>
-        <Controller
-          control={control}
-          name="vedicHoroscope.dosham"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
-          )}
-        />
-      </View>
-
-      <SectionHeader title="Other Details" />
-
-      <View className="mb-4">
-        <Label>Caste</Label>
-        <Controller
-          control={control}
-          name="otherDetails.caste"
-          render={({ field: { onChange, value } }) => (
-            <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select caste" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Sub Caste</Label>
-        <Controller
-          control={control}
-          name="otherDetails.subCaste"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="Enter sub caste" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Mother Tongue</Label>
-        <Controller
-          control={control}
-          name="otherDetails.motherTongue"
-          render={({ field: { onChange, value } }) => (
-            <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select language" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Religion</Label>
-        <Controller
-          control={control}
-          name="otherDetails.religion"
-          render={({ field: { onChange, value } }) => (
-            <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select religion" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Height</Label>
-        <Controller
-          control={control}
-          name="otherDetails.height"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder='e.g. 5&apos8"' />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Complexion</Label>
-        <Controller
-          control={control}
-          name="otherDetails.color"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
-          )}
-        />
-      </View>
-
-      <View className="mb-6">
-        <Label>House Type</Label>
-        <Controller
-          control={control}
-          name="otherDetails.houseType"
-          render={({ field: { onChange, value } }) => (
-            <Select options={houseTypeOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select house type" />
-          )}
-        />
-      </View>
-
-      <SectionHeader title="Partner Preferences" />
-
-      <View className="mb-4 flex-row gap-4">
-        <View className="flex-1">
-          <Label>Min Age</Label>
-          <Controller
-            control={control}
-            name="partnerPreferences.minAge"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <Input value={value ? String(value) : ""} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" error={(errors.partnerPreferences?.minAge as any)?.message} />
-            )}
-          />
-        </View>
-        <View className="flex-1">
-          <Label>Max Age</Label>
-          <Controller
-            control={control}
-            name="partnerPreferences.maxAge"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <Input value={value ? String(value) : ""} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
-            )}
-          />
-        </View>
-      </View>
-
-      <View className="mb-4">
-        <Label>Min Qualification</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.minQualification"
-          render={({ field: { onChange, value } }) => (
-            <Select options={educationOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Preferred Sector</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.sector"
-          render={({ field: { onChange, value } }) => (
-            <Select options={sectorOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Preferred Profession</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.profession"
-          render={({ field: { onChange, value } }) => (
-            <Select options={professionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Min Salary (₹)</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.minSalary"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ? String(value) : ""} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Preferred Caste</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.caste"
-          render={({ field: { onChange, value } }) => (
-            <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Preferred Sub Caste</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.subCaste"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="Any" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Preferred Religion</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.religion"
-          render={({ field: { onChange, value } }) => (
-            <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Preferred Mother Tongue</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.motherTongue"
-          render={({ field: { onChange, value } }) => (
-            <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Preferred Location</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.location"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
-          )}
-        />
-      </View>
-
-      <View className="mb-4">
-        <Label>Preferred Marital Status</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.maritalStatus"
-          render={({ field: { onChange, value } }) => (
-            <Select options={maritalStatusOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
-          )}
-        />
-      </View>
-
-      <View className="mb-8">
-        <Label>Expectations</Label>
-        <Controller
-          control={control}
-          name="partnerPreferences.expectation"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
-              value={value ?? ""}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              multiline
-              numberOfLines={3}
-              className="h-auto py-2 min-h-[72px]"
+          <View className="mb-6">
+            <Label>Birth Order</Label>
+            <Controller
+              control={control}
+              name="familyDetails.birthOrder"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={String(value ?? 1)} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
+              )}
             />
-          )}
-        />
-      </View>
+          </View>
+        </>
+      )}
+
+      {!isMini && (
+        <>
+          <SectionHeader title="Horoscope Details" />
+
+          <View className="mb-4">
+            <Label>Nakshatra</Label>
+            <Controller
+              control={control}
+              name="vedicHoroscope.nakshatra"
+              render={({ field: { onChange, value } }) => (
+                <Select options={nakshatraOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select nakshatra" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Rasi</Label>
+            <Controller
+              control={control}
+              name="vedicHoroscope.rasi"
+              render={({ field: { onChange, value } }) => (
+                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select rasi" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Lagna</Label>
+            <Controller
+              control={control}
+              name="vedicHoroscope.lagna"
+              render={({ field: { onChange, value } }) => (
+                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select lagna" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Dasha Period</Label>
+            <Controller
+              control={control}
+              name="vedicHoroscope.dashaPeriod"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Place of Birth</Label>
+            <Controller
+              control={control}
+              name="vedicHoroscope.placeOfBirth"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Time of Birth (HH:MM)</Label>
+            <Controller
+              control={control}
+              name="vedicHoroscope.timeOfBirth"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="14:30" keyboardType="numbers-and-punctuation" />
+              )}
+            />
+          </View>
+
+          <View className="mb-6">
+            <Label>Dosham</Label>
+            <Controller
+              control={control}
+              name="vedicHoroscope.dosham"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
+              )}
+            />
+          </View>
+
+          <SectionHeader title="Other Details" />
+
+          <View className="mb-4">
+            <Label>Caste</Label>
+            <Controller
+              control={control}
+              name="otherDetails.caste"
+              render={({ field: { onChange, value } }) => (
+                <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select caste" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Sub Caste</Label>
+            <Controller
+              control={control}
+              name="otherDetails.subCaste"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="Enter sub caste" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Mother Tongue</Label>
+            <Controller
+              control={control}
+              name="otherDetails.motherTongue"
+              render={({ field: { onChange, value } }) => (
+                <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select language" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Religion</Label>
+            <Controller
+              control={control}
+              name="otherDetails.religion"
+              render={({ field: { onChange, value } }) => (
+                <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select religion" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Height</Label>
+            <Controller
+              control={control}
+              name="otherDetails.height"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder='e.g. 5&apos8"' />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Complexion</Label>
+            <Controller
+              control={control}
+              name="otherDetails.color"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
+              )}
+            />
+          </View>
+
+          <View className="mb-6">
+            <Label>House Type</Label>
+            <Controller
+              control={control}
+              name="otherDetails.houseType"
+              render={({ field: { onChange, value } }) => (
+                <Select options={houseTypeOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select house type" />
+              )}
+            />
+          </View>
+
+          <SectionHeader title="Partner Preferences" />
+
+          <View className="mb-4 flex-row gap-4">
+            <View className="flex-1">
+              <Label>Min Age</Label>
+              <Controller
+                control={control}
+                name="partnerPreferences.minAge"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <Input value={value ? String(value) : ""} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" error={(errors.partnerPreferences?.minAge as any)?.message} />
+                )}
+              />
+            </View>
+            <View className="flex-1">
+              <Label>Max Age</Label>
+              <Controller
+                control={control}
+                name="partnerPreferences.maxAge"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <Input value={value ? String(value) : ""} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
+                )}
+              />
+            </View>
+          </View>
+
+          <View className="mb-4">
+            <Label>Min Qualification</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.minQualification"
+              render={({ field: { onChange, value } }) => (
+                <Select options={educationOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Preferred Sector</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.sector"
+              render={({ field: { onChange, value } }) => (
+                <Select options={sectorOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Preferred Profession</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.profession"
+              render={({ field: { onChange, value } }) => (
+                <Select options={professionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Min Salary (₹)</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.minSalary"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ? String(value) : ""} onChangeText={onChange} onBlur={onBlur} keyboardType="numeric" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Preferred Caste</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.caste"
+              render={({ field: { onChange, value } }) => (
+                <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Preferred Sub Caste</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.subCaste"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="Any" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Preferred Religion</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.religion"
+              render={({ field: { onChange, value } }) => (
+                <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Preferred Mother Tongue</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.motherTongue"
+              render={({ field: { onChange, value } }) => (
+                <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Preferred Location</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.location"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
+              )}
+            />
+          </View>
+
+          <View className="mb-4">
+            <Label>Preferred Marital Status</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.maritalStatus"
+              render={({ field: { onChange, value } }) => (
+                <Select options={maritalStatusOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+              )}
+            />
+          </View>
+
+          <View className="mb-8">
+            <Label>Expectations</Label>
+            <Controller
+              control={control}
+              name="partnerPreferences.expectation"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <Input
+                  value={value ?? ""}
+                  onChangeText={onChange}
+                  onBlur={onBlur}
+                  multiline
+                  numberOfLines={3}
+                  className="h-auto py-2 min-h-[72px]"
+                />
+              )}
+            />
+          </View>
+        </>
+      )}
+
+      <Pressable onPress={() => setIsMini((p) => !p)} className="mb-3 self-end">
+        <Text className="text-sm text-pink-500">
+          {isMini ? "Show all fields" : "Show required fields only"}
+        </Text>
+      </Pressable>
 
       <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
         Sign Up
@@ -792,7 +813,6 @@ function SignupScreen() {
 
       <View className="flex-row justify-center mt-6">
         <Text className="text-gray-500 text-sm">Already have an account? </Text>
-
         <Link href="/(auth)/signin" asChild>
           <Pressable>
             <Text className="text-pink-500 text-sm font-medium">Sign in</Text>
