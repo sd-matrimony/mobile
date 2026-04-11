@@ -63,6 +63,22 @@ function ProfileSheet({ visible, onClose }: { visible: boolean; onClose: () => v
 
           <Pressable
             className="flex-row items-center gap-3 px-3 py-3.5 rounded-xl active:bg-gray-50"
+            onPress={() => handleNav("/(user)/liked")}
+          >
+            <Ionicons name="heart-outline" size={20} color="#6b7280" />
+            <Text className="text-sm text-gray-700">Liked</Text>
+          </Pressable>
+
+          <Pressable
+            className="flex-row items-center gap-3 px-3 py-3.5 rounded-xl active:bg-gray-50"
+            onPress={() => handleNav("/(user)/unlocked")}
+          >
+            <Ionicons name="lock-open-outline" size={20} color="#6b7280" />
+            <Text className="text-sm text-gray-700">Unlocked</Text>
+          </Pressable>
+
+          <Pressable
+            className="flex-row items-center gap-3 px-3 py-3.5 rounded-xl active:bg-gray-50"
             onPress={() => handleNav("/(user)/account")}
           >
             <Ionicons name="settings-outline" size={20} color="#6b7280" />

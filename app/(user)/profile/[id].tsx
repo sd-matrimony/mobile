@@ -25,12 +25,14 @@ import { maritalStatusOptions, genderOptions } from "@/utils/enums"
 type TabKey = "personal" | "family" | "horoscope" | "preferences"
 
 function InfoRow({ label, value }: { label: string; value?: string | number | boolean | null }) {
-  if (value === undefined || value === null || value === "") return null
-  const display = typeof value === "boolean" ? (value ? "Yes" : "No") : String(value)
+  const isEmpty = value === undefined || value === null || value === ""
+  const display = isEmpty
+    ? "—"
+    : typeof value === "boolean" ? (value ? "Yes" : "No") : String(value)
   return (
     <View className="flex-row justify-between py-2.5 border-b border-gray-50">
       <Text className="text-gray-400 text-sm flex-1">{label}</Text>
-      <Text className="text-gray-900 text-sm font-medium flex-1 text-right" numberOfLines={2}>{display}</Text>
+      <Text className={`text-sm flex-1 text-right ${isEmpty ? "text-gray-300" : "text-gray-900 font-medium"}`} numberOfLines={2}>{display}</Text>
     </View>
   )
 }
@@ -196,7 +198,6 @@ function ProfileScreen() {
 
   const contactForm = useForm({
     defaultValues: {
-      mobile: user?.contactDetails?.mobile ?? "",
       address: user?.contactDetails?.address ?? "",
     },
   })
@@ -363,7 +364,7 @@ function ProfileScreen() {
                 icon={isLiked ? "heart" : "heart-outline"}
                 className="flex-1"
                 loading={isLiking || isUnliking}
-                onPress={() => isLiked ? removeLiked({ _id: id }) : addLiked({ _id: id })}
+                onPress={() => isLiked ? removeLiked({ userId: id }) : addLiked({ userId: id })}
               >
                 {isLiked ? "Liked" : "Like"}
               </Button>
@@ -663,7 +664,7 @@ function ProfileScreen() {
           name="salary"
           render={({ field }) => (
             <FormField label="Salary (₹)">
-              <Input value={field.value} onChangeText={field.onChange} placeholder="Monthly salary" keyboardType="numeric" />
+              <Input value={field.value} editable={false} style={{ backgroundColor: "#f9fafb", color: "#9ca3af" }} />
             </FormField>
           )}
         />
@@ -952,15 +953,6 @@ function ProfileScreen() {
         onSave={saveContact}
         loading={isUpdating}
       >
-        <Controller
-          control={contactForm.control}
-          name="mobile"
-          render={({ field }) => (
-            <FormField label="Mobile Number">
-              <Input value={field.value} onChangeText={field.onChange} placeholder="10-digit mobile number" keyboardType="phone-pad" />
-            </FormField>
-          )}
-        />
         <Controller
           control={contactForm.control}
           name="address"

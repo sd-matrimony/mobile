@@ -135,8 +135,8 @@ export default function MatchesScreen() {
             <UserCard
               user={item}
               isLiked={likedIds.has(item._id)}
-              onLike={(id) => addLiked({ _id: id })}
-              onUnlike={(id) => removeLiked({ _id: id })}
+              onLike={(id) => addLiked({ userId: id })}
+              onUnlike={(id) => removeLiked({ userId: id })}
             />
           )}
           contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32 }}

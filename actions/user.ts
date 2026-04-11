@@ -61,7 +61,7 @@ export function deleteImage(_id: string) {
   });
 }
 
-export function addLiked(data: { _id: string }) {
+export function addLiked(data: { userId: string }) {
   return sendApiReq({
     url: endPoints.addLiked,
     method: "POST",
@@ -69,7 +69,7 @@ export function addLiked(data: { _id: string }) {
   });
 }
 
-export function removeLiked(data: { _id: string }) {
+export function removeLiked(data: { userId: string }) {
   return sendApiReq({
     url: endPoints.removeLiked,
     method: "POST",

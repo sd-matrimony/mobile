@@ -49,7 +49,7 @@ export function DatePicker({ value, onChange, error }: DatePickerProps) {
         )}
       >
         <Text className={cn("text-sm", value ? "text-gray-900" : "text-gray-400")}>
-          {value || "Select date"}
+          {value ? new Date(value).toLocaleDateString() : "Select date"}
         </Text>
         <Ionicons name="calendar-outline" size={16} color="#9ca3af" />
       </Pressable>
