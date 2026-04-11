@@ -1,13 +1,13 @@
-import { Pressable, View, Text, type PressableProps } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Pressable, View, Text, type PressableProps } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 type CheckboxProps = Omit<PressableProps, "onPress"> & {
-  checked: boolean;
-  onCheckedChange: (checked: boolean) => void;
-  label?: string;
-};
+  checked: boolean
+  onCheckedChange: (checked: boolean) => void
+  label?: string
+}
 
 export function Checkbox({ checked, onCheckedChange, label, className, ...props }: CheckboxProps) {
   return (
@@ -28,5 +28,5 @@ export function Checkbox({ checked, onCheckedChange, label, className, ...props 
         <Text className="text-sm text-gray-700">{label}</Text>
       )}
     </Pressable>
-  );
+  )
 }

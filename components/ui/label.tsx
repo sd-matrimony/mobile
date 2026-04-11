@@ -1,10 +1,10 @@
-import { Text, type TextProps } from "react-native";
+import { Text, type TextProps } from "react-native"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 type LabelProps = TextProps & {
-  required?: boolean;
-};
+  required?: boolean
+}
 
 export function Label({ className, required, children, ...props }: LabelProps) {
   return (
@@ -15,5 +15,5 @@ export function Label({ className, required, children, ...props }: LabelProps) {
       {children}
       {required && <Text className="text-red-500"> *</Text>}
     </Text>
-  );
+  )
 }

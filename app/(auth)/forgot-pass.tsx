@@ -20,7 +20,7 @@ function ForgotPassScreen() {
   const onSubmit = (data: FormFields) => mutate({ ...data, role: "user" })
 
   return (
-    <ScrollView className="flex-1 px-6" contentContainerClassName="py-12">
+    <ScrollView className="flex-1 px-6 bg-white" contentContainerClassName="py-12">
       <Text className="text-3xl font-bold text-gray-900 mb-2">Forgot password?</Text>
       <Text className="text-gray-500 mb-10">
         Enter your email or mobile number and we'll send you a reset OTP.

@@ -1,24 +1,24 @@
-import { useState } from "react";
-import { FlatList, Modal, Pressable, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react"
+import { FlatList, Modal, Pressable, Text, View } from "react-native"
+import { SafeAreaView } from "react-native-safe-area-context"
+import { Ionicons } from "@expo/vector-icons"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 export type SelectOption = {
-  label: string;
-  value: string;
-};
+  label: string
+  value: string
+}
 
 type SelectProps = {
-  options: SelectOption[];
-  value?: string;
-  onValueChange: (value: string) => void;
-  placeholder?: string;
-  error?: string;
-  disabled?: boolean;
-  className?: string;
-};
+  options: SelectOption[]
+  value?: string
+  onValueChange: (value: string) => void
+  placeholder?: string
+  error?: string
+  disabled?: boolean
+  className?: string
+}
 
 export function Select({
   options,
@@ -29,12 +29,12 @@ export function Select({
   disabled = false,
   className,
 }: SelectProps) {
-  const [open, setOpen] = useState(false);
-  const selected = options.find((o) => o.value === value);
+  const [open, setOpen] = useState(false)
+  const selected = options.find((o) => o.value === value)
 
   function handleSelect(option: SelectOption) {
-    onValueChange(option.value);
-    setOpen(false);
+    onValueChange(option.value)
+    setOpen(false)
   }
 
   return (
@@ -60,8 +60,8 @@ export function Select({
       {error && <Text className="text-xs text-red-400 mt-1">{error}</Text>}
 
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
-        <Pressable className="flex-1 bg-black/40" onPress={() => setOpen(false)} />
-        <SafeAreaView style={{ backgroundColor: "#ffffff", borderTopLeftRadius: 16, borderTopRightRadius: 16 }}>
+        <Pressable style={{ flex: 1 }} onPress={() => setOpen(false)} />
+        <SafeAreaView style={{ backgroundColor: "#ffffff", borderTopLeftRadius: 16, borderTopRightRadius: 16, boxShadow: "0 -4px 16px rgba(0,0,0,0.1)" }}>
           <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
             <Text className="text-base font-semibold text-gray-900">Select</Text>
             <Pressable onPress={() => setOpen(false)}>
@@ -93,5 +93,5 @@ export function Select({
         </SafeAreaView>
       </Modal>
     </>
-  );
+  )
 }

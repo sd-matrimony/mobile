@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable, Alert } from "react-native"
 import { useForm, Controller } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Ionicons } from "@expo/vector-icons"
+import { Link } from "expo-router"
 
 import { signupSchema, type SignupInput } from "@/utils/user-schema"
 import { filterObj, validateIdentifier } from "@/utils"
@@ -37,11 +38,6 @@ function SectionHeader({ title }: { title: string }) {
       {title}
     </Text>
   )
-}
-
-function FieldError({ message }: { message?: string }) {
-  if (!message) return null
-  return <Text className="text-xs text-red-400 mt-1">{message}</Text>
 }
 
 function SignupScreen() {
@@ -167,7 +163,7 @@ function SignupScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 px-6" contentContainerClassName="pb-12 pt-8">
+    <ScrollView className="flex-1 px-6 bg-white" contentContainerClassName="pb-12 pt-8">
       <Text className="text-3xl font-bold text-gray-900 mb-2">Create account</Text>
       <Text className="text-gray-500 mb-8">Fill in your details to register</Text>
 
@@ -796,9 +792,12 @@ function SignupScreen() {
 
       <View className="flex-row justify-center mt-6">
         <Text className="text-gray-500 text-sm">Already have an account? </Text>
-        <Pressable onPress={() => { }}>
-          <Text className="text-pink-500 text-sm font-medium">Sign in</Text>
-        </Pressable>
+
+        <Link href="/(auth)/signin" asChild>
+          <Pressable>
+            <Text className="text-pink-500 text-sm font-medium">Sign in</Text>
+          </Pressable>
+        </Link>
       </View>
     </ScrollView>
   )

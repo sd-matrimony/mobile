@@ -1,16 +1,16 @@
-import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-type Variant = "primary" | "outline" | "ghost" | "destructive";
+type Variant = "primary" | "outline" | "ghost" | "destructive"
 
 type ButtonProps = PressableProps & {
-  variant?: Variant;
-  loading?: boolean;
-  icon?: keyof typeof Ionicons.glyphMap;
-  children: string;
-};
+  variant?: Variant
+  loading?: boolean
+  icon?: keyof typeof Ionicons.glyphMap
+  children: string
+}
 
 const variantStyles: Record<Variant, { container: string; text: string; iconColor: string }> = {
   primary: {
@@ -33,7 +33,7 @@ const variantStyles: Record<Variant, { container: string; text: string; iconColo
     text: "text-white font-semibold",
     iconColor: "#fff",
   },
-};
+}
 
 export function Button({
   variant = "primary",
@@ -44,8 +44,8 @@ export function Button({
   className,
   ...props
 }: ButtonProps) {
-  const isDisabled = disabled || loading;
-  const styles = variantStyles[variant];
+  const isDisabled = disabled || loading
+  const styles = variantStyles[variant]
 
   return (
     <Pressable
@@ -64,5 +64,5 @@ export function Button({
       }
       <Text className={cn("text-sm", styles.text)}>{children}</Text>
     </Pressable>
-  );
+  )
 }

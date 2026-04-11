@@ -1,15 +1,15 @@
-import { forwardRef, useState } from "react";
-import { TextInput, View, Text, type TextInputProps } from "react-native";
+import { forwardRef, useState } from "react"
+import { TextInput, View, Text, type TextInputProps } from "react-native"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 type InputProps = TextInputProps & {
-  error?: string;
-};
+  error?: string
+}
 
 export const Input = forwardRef<TextInput, InputProps>(
   ({ className, error, onFocus, onBlur, ...props }, ref) => {
-    const [focused, setFocused] = useState(false);
+    const [focused, setFocused] = useState(false)
 
     return (
       <View>
@@ -24,12 +24,12 @@ export const Input = forwardRef<TextInput, InputProps>(
           style={{ paddingHorizontal: 12 }}
           placeholderTextColor="#9ca3af"
           onFocus={(e) => {
-            setFocused(true);
-            onFocus?.(e);
+            setFocused(true)
+            onFocus?.(e)
           }}
           onBlur={(e) => {
-            setFocused(false);
-            onBlur?.(e);
+            setFocused(false)
+            onBlur?.(e)
           }}
           {...props}
         />
@@ -37,8 +37,8 @@ export const Input = forwardRef<TextInput, InputProps>(
           <Text className="text-xs text-red-400 mt-1">{error}</Text>
         )}
       </View>
-    );
+    )
   }
-);
+)
 
-Input.displayName = "Input";
+Input.displayName = "Input"

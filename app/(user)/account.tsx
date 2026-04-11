@@ -184,7 +184,7 @@ function AccountScreen() {
         <Text className="text-2xl font-bold text-gray-900">Account</Text>
       </View>
 
-      <ScrollView className="flex-1 px-4 pt-6" contentContainerClassName="pb-12">
+      <ScrollView className="flex-1 px-4 pt-6 bg-white" contentContainerClassName="pb-12">
         <Section title="Profile">
           <View>
             <Text className="text-xs text-gray-400 mb-0.5">Name</Text>

@@ -66,8 +66,8 @@ function ProfileScreen() {
         </Text>
       </View>
 
-      <ScrollView className="flex-1" contentContainerClassName="px-4 pt-6 pb-12">
-        <View className="bg-white rounded-2xl p-6 mb-6 border border-gray-100 items-center shadow-sm">
+      <ScrollView className="flex-1 bg-white" contentContainerClassName="px-4 pt-6 pb-12">
+        <View className="rounded-2xl p-6 mb-6 border border-gray-100 items-center shadow-sm">
           <View className="w-24 h-24 rounded-full bg-pink-100 items-center justify-center mb-4">
             <Ionicons name="person" size={48} color="#f9a8d4" />
           </View>

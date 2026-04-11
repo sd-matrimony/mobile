@@ -19,7 +19,8 @@ function RootLayout() {
           headerShown: false,
           contentStyle: {
             paddingTop: top,
-            paddingBottom: bottom
+            paddingBottom: bottom,
+            backgroundColor: "#ffffff",
           },
         }}
       />

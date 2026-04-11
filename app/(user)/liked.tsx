@@ -46,7 +46,7 @@ function LikedScreen() {
       </View>
 
       {isLoading ? (
-        <View className="flex-1 items-center justify-center">
+        <View className="flex-1 items-center justify-center bg-white">
           <ActivityIndicator size="large" color="#ec4899" />
         </View>
       ) : (
@@ -54,14 +54,14 @@ function LikedScreen() {
           data={users}
           keyExtractor={(item) => item._id ?? Math.random().toString()}
           renderItem={({ item }) => <LikedCard user={item} />}
-          contentContainerClassName="px-4 pt-4 pb-8"
+          contentContainerClassName="px-4 pt-4 pb-8 bg-white"
           onEndReached={onEndReached}
           onEndReachedThreshold={0.4}
           ListFooterComponent={
             isFetchingNextPage ? <ActivityIndicator color="#ec4899" className="py-4" /> : null
           }
           ListEmptyComponent={
-            <View className="items-center justify-center py-20">
+            <View className="items-center justify-center py-20 bg-white">
               <Text className="text-gray-400 text-base">No liked profiles yet</Text>
             </View>
           }
