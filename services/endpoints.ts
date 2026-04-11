@@ -31,4 +31,7 @@ export const endPoints = {
   deleteImage: "/user/image",
   unlockProfile: "/user/unlock",
   getUnlockedProfiles: "/user/unlocked",
+
+  createOrder: "/payment/create-order",
+  verifyPayment: "/payment/verify",
 };
