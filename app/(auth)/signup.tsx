@@ -7,9 +7,12 @@ import { Link } from "expo-router"
 
 import { signupSchema, type SignupInput } from "@/utils/user-schema"
 import { filterObj, validateIdentifier } from "@/utils"
-import { useSignup, useIsExists } from "@/hooks/use-account"
+
+import { useSignup, useIsExists, useRegisterImage } from "@/hooks/use-account"
 import { useStaticsAsOptions } from "@/hooks/use-general"
 
+import { ImagePicker, MultiImagePicker } from "@/components/ui/image-picker"
+import { DatePicker, TimePicker } from "@/components/ui/date-picker"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
 import { Select } from "@/components/ui/select"
@@ -43,9 +46,13 @@ function SectionHeader({ title }: { title: string }) {
 function SignupScreen() {
   const [showPass, setShowPass] = useState(false)
   const [isMini, setIsMini] = useState(true)
+  const [profileImg, setProfileImg] = useState("")
+  const [images, setImages] = useState<string[]>([])
+  const [horoscopePic, setHoroscopePic] = useState("")
 
   const { isPending, mutate } = useSignup()
   const { mutateAsync: checkExists } = useIsExists()
+  const { mutateAsync: uploadImage } = useRegisterImage()
 
   const educationOptions = useStaticsAsOptions("educationLevels")
   const sectorOptions = useStaticsAsOptions("sectors")
@@ -146,6 +153,13 @@ function SignupScreen() {
     return true
   }
 
+  async function uploadUri(uri: string) {
+    const formData = new FormData()
+    formData.append("image", { uri, type: "image/jpeg", name: "image.jpg" } as any)
+    const { url } = await uploadImage(formData) as { url: string }
+    return url
+  }
+
   const onSubmit = async (data: SignupInput) => {
     const { email, contactDetails } = data
     if (!email && !contactDetails?.mobile) {
@@ -160,13 +174,41 @@ function SignupScreen() {
       const ok = await checkAvailability("contactDetails.mobile", contactDetails.mobile)
       if (!ok) return
     }
-    mutate(filterObj({ ...data, role: "user" }))
+
+    const [profileImgUrl, ...imageUrls] = await Promise.all([
+      profileImg ? uploadUri(profileImg) : Promise.resolve(""),
+      ...images.map(uploadUri),
+    ])
+
+    const vedicHoroscopePicUrl = horoscopePic ? await uploadUri(horoscopePic) : ""
+
+    mutate(filterObj({
+      ...data,
+      role: "user",
+      profileImg: profileImgUrl,
+      images: imageUrls.filter(Boolean),
+      vedicHoroscope: {
+        ...data.vedicHoroscope,
+        vedicHoroscopePic: vedicHoroscopePicUrl,
+      },
+    }))
   }
 
   return (
     <ScrollView className="flex-1 px-6 bg-white" contentContainerClassName="pb-12 pt-8">
       <Text className="text-3xl font-bold text-gray-900 mb-2">Create account</Text>
-      <Text className="text-gray-500 mb-8">Fill in your details to register</Text>
+      <Text className="text-gray-500 mb-6">Fill in your details to register</Text>
+
+      <View className="mb-6">
+        <Label>Profile Photo</Label>
+        <View className="mt-1 mb-4">
+          <ImagePicker value={profileImg} onChange={setProfileImg} label="Add photo" />
+        </View>
+        <Label>Additional Photos</Label>
+        <View className="mt-1">
+          <MultiImagePicker value={images} onChange={setImages} />
+        </View>
+      </View>
 
       <SectionHeader title="Account Details" />
 
@@ -235,17 +277,14 @@ function SignupScreen() {
       </View>
 
       <View className="mb-4">
-        <Label required>Date of Birth (YYYY-MM-DD)</Label>
+        <Label required>Date of Birth</Label>
         <Controller
           control={control}
           name="dob"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
+          render={({ field: { onChange, value } }) => (
+            <DatePicker
               value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              placeholder="1990-01-31"
-              keyboardType="numbers-and-punctuation"
+              onChange={onChange}
               error={errors.dob?.message}
             />
           )}
@@ -546,12 +585,12 @@ function SignupScreen() {
           </View>
 
           <View className="mb-4">
-            <Label>Time of Birth (HH:MM)</Label>
+            <Label>Time of Birth</Label>
             <Controller
               control={control}
               name="vedicHoroscope.timeOfBirth"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="14:30" keyboardType="numbers-and-punctuation" />
+              render={({ field: { onChange, value } }) => (
+                <TimePicker value={value ?? ""} onChange={onChange} />
               )}
             />
           </View>
@@ -565,6 +604,13 @@ function SignupScreen() {
                 <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} />
               )}
             />
+          </View>
+
+          <View className="mb-6">
+            <Label>Horoscope Photo</Label>
+            <View className="mt-1">
+              <ImagePicker value={horoscopePic} onChange={setHoroscopePic} label="Add photo" />
+            </View>
           </View>
 
           <SectionHeader title="Other Details" />
