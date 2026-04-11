@@ -1,20 +1,19 @@
-import { useCallback, useState } from "react";
-import { FlatList, View, Text, ActivityIndicator, Pressable } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Link } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { useCallback, useState } from "react"
+import { FlatList, View, Text, ActivityIndicator, Pressable } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
+import { Link } from "expo-router"
 
-import { useUsersList } from "@/hooks/use-user";
-import { baseUrl, endPoints } from "@/services";
+import { baseUrl, endPoints } from "@/services"
+import { useUsersList } from "@/hooks/use-user"
 
 function UserCard({ user }: { user: Partial<userT> }) {
   const age = user.dob
     ? new Date().getFullYear() - new Date(user.dob).getFullYear()
-    : null;
+    : null
 
   const imgUri = user.profileImg
     ? `${baseUrl}${endPoints.static}/${user.profileImg}`
-    : null;
+    : null
 
   return (
     <Link href={`/(user)/profile/${user._id}`} asChild>
@@ -44,19 +43,19 @@ function UserCard({ user }: { user: Partial<userT> }) {
         <Ionicons name="chevron-forward" size={18} color="#d1d5db" />
       </Pressable>
     </Link>
-  );
+  )
 }
 
-export default function MatchesScreen() {
-  const [filters] = useState<Record<string, unknown>>({});
-  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useUsersList(filters);
+function MatchesScreen() {
+  const [filters] = useState<Record<string, unknown>>({})
+  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useUsersList(filters)
 
   const onEndReached = useCallback(() => {
-    if (hasNextPage && !isFetchingNextPage) fetchNextPage();
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+    if (hasNextPage && !isFetchingNextPage) fetchNextPage()
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50">
+    <>
       <View className="px-4 pt-4 pb-2 bg-white border-b border-gray-100">
         <Text className="text-2xl font-bold text-gray-900">Matches</Text>
       </View>
@@ -83,6 +82,8 @@ export default function MatchesScreen() {
           }
         />
       )}
-    </SafeAreaView>
-  );
+    </>
+  )
 }
+
+export default MatchesScreen

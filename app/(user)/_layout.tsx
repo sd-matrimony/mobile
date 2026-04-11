@@ -1,44 +1,15 @@
-import { useEffect } from "react";
-import { Stack, router } from "expo-router";
-import { ActivityIndicator, View } from "react-native";
+import { Redirect, Stack } from "expo-router"
 
-import { useUserDetailsMini } from "@/hooks/use-account";
-import { getToken } from "@/utils/storage";
+import { getToken } from "@/utils/storage"
 
-export default function UserLayout() {
-  const token = getToken();
-  const { data: user, isLoading } = useUserDetailsMini();
+function UserLayout() {
+  const token = getToken()
 
-  useEffect(() => {
-    if (!token) {
-      router.replace("/(auth)/signin");
-      return;
-    }
-  }, [token]);
-
-  useEffect(() => {
-    if (!user || isLoading) return;
-
-    if (user.approvalStatus === "pending") {
-      router.replace("/(auth)/pending");
-      return;
-    }
-
-    if (user.approvalStatus === "rejected") {
-      router.replace("/(auth)/rejected");
-      return;
-    }
-  }, [user, isLoading]);
-
-  if (isLoading) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <ActivityIndicator size="large" color="#ec4899" />
-      </View>
-    );
+  if (!token) {
+    return <Redirect href="/(auth)/signin" />
   }
 
-  return (
-    <Stack screenOptions={{ headerShown: false }} />
-  );
+  return <Stack screenOptions={{ headerShown: false }} />
 }
+
+export default UserLayout

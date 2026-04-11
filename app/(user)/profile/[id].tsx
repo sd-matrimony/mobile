@@ -1,23 +1,22 @@
-import { View, Text, ScrollView, Pressable, ActivityIndicator } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { useLocalSearchParams, router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text, ScrollView, Pressable, ActivityIndicator } from "react-native"
+import { useLocalSearchParams, router } from "expo-router"
+import { Ionicons } from "@expo/vector-icons"
 
-import { useUserDetails, useAddLiked, useRemoveLiked, useUnlockProfile, useCurrentPlan } from "@/hooks/use-user";
-import { Button } from "@/components/ui/button";
-import { getAge } from "@/utils";
+import { useUserDetails, useAddLiked, useUnlockProfile, useCurrentPlan } from "@/hooks/use-user"
+import { Button } from "@/components/ui/button"
+import { getAge } from "@/utils"
 
 function InfoRow({ label, value }: { label: string; value?: string | number | boolean | null }) {
-  if (value === undefined || value === null || value === "") return null;
+  if (value === undefined || value === null || value === "") return null
 
-  const display = typeof value === "boolean" ? (value ? "Yes" : "No") : String(value);
+  const display = typeof value === "boolean" ? (value ? "Yes" : "No") : String(value)
 
   return (
     <View className="flex-row justify-between py-2 border-b border-gray-50">
       <Text className="text-gray-400 text-sm flex-1">{label}</Text>
       <Text className="text-gray-900 text-sm flex-1 text-right" numberOfLines={2}>{display}</Text>
     </View>
-  );
+  )
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -26,24 +25,23 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <Text className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">{title}</Text>
       <View className="bg-white rounded-xl border border-gray-100 px-4">{children}</View>
     </View>
-  );
+  )
 }
 
-export default function ProfileScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const { data: user, isLoading } = useUserDetails(id);
-  const { data: plan } = useCurrentPlan();
+function ProfileScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>()
+  const { data: user, isLoading } = useUserDetails(id)
+  const { data: plan } = useCurrentPlan()
 
-  const { isPending: isLiking, mutate: addLiked } = useAddLiked();
-  const { isPending: isUnliking, mutate: removeLiked } = useRemoveLiked();
-  const { isPending: isUnlocking, mutate: unlockProfile } = useUnlockProfile();
+  const { isPending: isUnlocking, mutate: unlockProfile } = useUnlockProfile()
+  const { isPending: isLiking, mutate: addLiked } = useAddLiked()
 
   if (isLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-white">
         <ActivityIndicator size="large" color="#ec4899" />
       </View>
-    );
+    )
   }
 
   if (!user) {
@@ -51,15 +49,14 @@ export default function ProfileScreen() {
       <View className="flex-1 items-center justify-center bg-white">
         <Text className="text-gray-500">Profile not found</Text>
       </View>
-    );
+    )
   }
 
-  const age = user.dob ? getAge(user.dob) : null;
-  const canViewContact = plan && plan.unlockedCount > 0;
+  const age = user.dob ? getAge(user.dob) : null
+  const canViewContact = plan && plan.unlockedCount > 0
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50">
-      {/* Header */}
+    <>
       <View className="flex-row items-center px-4 pt-2 pb-3 bg-white border-b border-gray-100">
         <Pressable onPress={() => router.back()} className="mr-3 p-1">
           <Ionicons name="arrow-back" size={22} color="#ec4899" />
@@ -70,7 +67,6 @@ export default function ProfileScreen() {
       </View>
 
       <ScrollView className="flex-1" contentContainerClassName="px-4 pt-6 pb-12">
-        {/* Hero card */}
         <View className="bg-white rounded-2xl p-6 mb-6 border border-gray-100 items-center shadow-sm">
           <View className="w-24 h-24 rounded-full bg-pink-100 items-center justify-center mb-4">
             <Ionicons name="person" size={48} color="#f9a8d4" />
@@ -110,13 +106,11 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {/* Personal */}
         <Section title="Personal Details">
           <InfoRow label="Date of Birth" value={user.dob ? new Date(user.dob).toLocaleDateString() : null} />
           <InfoRow label="Has Disability" value={user.hasDisability} />
         </Section>
 
-        {/* Professional */}
         {user.proffessionalDetails && (
           <Section title="Professional Details">
             <InfoRow label="Qualification" value={user.proffessionalDetails.highestQualification} />
@@ -129,7 +123,6 @@ export default function ProfileScreen() {
           </Section>
         )}
 
-        {/* Family */}
         {user.familyDetails && (
           <Section title="Family Details">
             <InfoRow label="Father" value={user.familyDetails.fatherName} />
@@ -142,7 +135,6 @@ export default function ProfileScreen() {
           </Section>
         )}
 
-        {/* Other */}
         {user.otherDetails && (
           <Section title="Other Details">
             <InfoRow label="Caste" value={user.otherDetails.caste} />
@@ -155,7 +147,6 @@ export default function ProfileScreen() {
           </Section>
         )}
 
-        {/* Horoscope */}
         {user.vedicHoroscope && (
           <Section title="Horoscope">
             <InfoRow label="Nakshatra" value={user.vedicHoroscope.nakshatra} />
@@ -166,7 +157,6 @@ export default function ProfileScreen() {
           </Section>
         )}
 
-        {/* Partner Preferences */}
         {user.partnerPreferences && (
           <Section title="Partner Preferences">
             <InfoRow label="Age" value={user.partnerPreferences.minAge && user.partnerPreferences.maxAge ? `${user.partnerPreferences.minAge}–${user.partnerPreferences.maxAge} yrs` : null} />
@@ -180,6 +170,8 @@ export default function ProfileScreen() {
           </Section>
         )}
       </ScrollView>
-    </SafeAreaView>
-  );
+    </>
+  )
 }
+
+export default ProfileScreen

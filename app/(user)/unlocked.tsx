@@ -1,9 +1,8 @@
-import { View, Text, FlatList, ActivityIndicator, Pressable } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Link } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text, FlatList, ActivityIndicator, Pressable } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
+import { Link } from "expo-router"
 
-import { useUnlockedProfiles } from "@/hooks/use-user";
+import { useUnlockedProfiles } from "@/hooks/use-user"
 
 function UnlockedCard({ user }: { user: Partial<userT> }) {
   return (
@@ -23,14 +22,14 @@ function UnlockedCard({ user }: { user: Partial<userT> }) {
         <Ionicons name="chevron-forward" size={18} color="#d1d5db" />
       </Pressable>
     </Link>
-  );
+  )
 }
 
-export default function UnlockedScreen() {
-  const { data: users = [], isLoading } = useUnlockedProfiles();
+function UnlockedScreen() {
+  const { data: users = [], isLoading } = useUnlockedProfiles()
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50">
+    <>
       <View className="px-4 pt-4 pb-2 bg-white border-b border-gray-100">
         <Text className="text-2xl font-bold text-gray-900">Unlocked</Text>
       </View>
@@ -52,6 +51,8 @@ export default function UnlockedScreen() {
           }
         />
       )}
-    </SafeAreaView>
-  );
+    </>
+  )
 }
+
+export default UnlockedScreen

@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { View, Text, ScrollView, Pressable, Alert } from "react-native";
-import { useForm, Controller } from "react-hook-form";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useState } from "react"
+import { View, Text, ScrollView, Pressable, Alert } from "react-native"
+import { useForm, Controller } from "react-hook-form"
 
-import { useUserDetailsMini, useLogout, useUpdatePassword, useUpdateMobile, useUpdateEmail } from "@/hooks/use-account";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useUserDetailsMini, useLogout, useUpdatePassword, useUpdateMobile, useUpdateEmail } from "@/hooks/use-account"
+
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -16,23 +16,23 @@ function Section({ title, children }: { title: string; children: React.ReactNode
         {children}
       </View>
     </View>
-  );
+  )
 }
 
 function UpdatePasswordForm() {
-  const [show, setShow] = useState(false);
-  const { isPending, mutate } = useUpdatePassword();
+  const [show, setShow] = useState(false)
+  const { isPending, mutate } = useUpdatePassword()
 
   const { control, handleSubmit, reset, formState: { errors } } = useForm<{
-    oldPassword: string;
-    newPassword: string;
+    oldPassword: string
+    newPassword: string
   }>({
     defaultValues: { oldPassword: "", newPassword: "" },
-  });
+  })
 
   const onSubmit = (data: { oldPassword: string; newPassword: string }) => {
-    mutate(data, { onSuccess: () => reset() });
-  };
+    mutate(data, { onSuccess: () => reset() })
+  }
 
   return (
     <View>
@@ -70,20 +70,27 @@ function UpdatePasswordForm() {
         </View>
       )}
     </View>
-  );
+  )
 }
 
 function UpdateMobileForm() {
-  const [show, setShow] = useState(false);
-  const { isPending, mutate } = useUpdateMobile();
+  const [show, setShow] = useState(false)
+  const { isPending, mutate } = useUpdateMobile()
 
   const { control, handleSubmit, reset, formState: { errors } } = useForm<{ mobile: string }>({
-    defaultValues: { mobile: "" },
-  });
+    defaultValues: {
+      mobile: ""
+    },
+  })
 
   const onSubmit = (data: { mobile: string }) => {
-    mutate(data, { onSuccess: () => { reset(); setShow(false); } });
-  };
+    mutate(data, {
+      onSuccess: () => {
+        reset()
+        setShow(false)
+      }
+    })
+  }
 
   return (
     <View>
@@ -110,20 +117,27 @@ function UpdateMobileForm() {
         </View>
       )}
     </View>
-  );
+  )
 }
 
 function UpdateEmailForm() {
-  const [show, setShow] = useState(false);
-  const { isPending, mutate } = useUpdateEmail();
+  const [show, setShow] = useState(false)
+  const { isPending, mutate } = useUpdateEmail()
 
   const { control, handleSubmit, reset, formState: { errors } } = useForm<{ email: string }>({
-    defaultValues: { email: "" },
-  });
+    defaultValues: {
+      email: ""
+    },
+  })
 
   const onSubmit = (data: { email: string }) => {
-    mutate(data, { onSuccess: () => { reset(); setShow(false); } });
-  };
+    mutate(data, {
+      onSuccess: () => {
+        reset()
+        setShow(false)
+      }
+    })
+  }
 
   return (
     <View>
@@ -150,22 +164,22 @@ function UpdateEmailForm() {
         </View>
       )}
     </View>
-  );
+  )
 }
 
-export default function AccountScreen() {
-  const { data: user } = useUserDetailsMini();
-  const { isPending: isLoggingOut, mutate: logout } = useLogout();
+function AccountScreen() {
+  const { data: user } = useUserDetailsMini()
+  const { isPending: isLoggingOut, mutate: logout } = useLogout()
 
   function confirmLogout() {
     Alert.alert("Sign out", "Are you sure you want to sign out?", [
       { text: "Cancel", style: "cancel" },
       { text: "Sign out", style: "destructive", onPress: () => logout() },
-    ]);
+    ])
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50">
+    <>
       <View className="px-4 pt-4 pb-2 bg-white border-b border-gray-100">
         <Text className="text-2xl font-bold text-gray-900">Account</Text>
       </View>
@@ -202,6 +216,8 @@ export default function AccountScreen() {
           Sign Out
         </Button>
       </ScrollView>
-    </SafeAreaView>
-  );
+    </>
+  )
 }
+
+export default AccountScreen

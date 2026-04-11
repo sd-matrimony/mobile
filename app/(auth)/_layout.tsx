@@ -1,18 +1,15 @@
-import { useEffect } from "react";
-import { Stack } from "expo-router";
-import { router } from "expo-router";
+import { Redirect, Stack } from "expo-router"
 
-import { getToken } from "@/utils/storage";
+import { getToken } from "@/utils/storage"
 
-export default function AuthLayout() {
-  useEffect(() => {
-    const token = getToken();
-    if (token) {
-      router.replace("/(user)");
-    }
-  }, []);
+function AuthLayout() {
+  const token = getToken()
 
-  return (
-    <Stack screenOptions={{ headerShown: false }} />
-  );
+  if (token) {
+    return <Redirect href="/(user)" />
+  }
+
+  return <Stack screenOptions={{ headerShown: false }} />
 }
+
+export default AuthLayout
