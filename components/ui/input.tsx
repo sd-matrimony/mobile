@@ -8,7 +8,7 @@ type InputProps = TextInputProps & {
 }
 
 export const Input = forwardRef<TextInput, InputProps>(
-  ({ className, error, onFocus, onBlur, ...props }, ref) => {
+  ({ className, error, style, onFocus, onBlur, ...props }, ref) => {
     const [focused, setFocused] = useState(false)
 
     return (
@@ -16,12 +16,13 @@ export const Input = forwardRef<TextInput, InputProps>(
         <TextInput
           ref={ref}
           className={cn(
-            "h-11 rounded-lg border bg-white text-gray-900 text-sm",
+            !props.multiline && "h-11",
+            "rounded-lg border bg-white text-gray-900 text-sm",
             focused ? "border-pink-500" : "border-gray-300",
             error && "border-red-400",
             className
           )}
-          style={{ paddingHorizontal: 12 }}
+          style={[{ paddingHorizontal: 12 }, style]}
           placeholderTextColor="#9ca3af"
           onFocus={(e) => {
             setFocused(true)

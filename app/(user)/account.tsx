@@ -4,6 +4,7 @@ import { useForm, Controller } from "react-hook-form"
 
 import { useUserDetailsMini, useLogout, useUpdatePassword, useUpdateMobile, useUpdateEmail } from "@/hooks/use-account"
 
+import { AppHeader } from "@/components/common/app-header"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -180,8 +181,9 @@ function AccountScreen() {
 
   return (
     <>
-      <View className="px-4 pt-4 pb-2 bg-white border-b border-gray-100">
-        <Text className="text-2xl font-bold text-gray-900">Account</Text>
+      <AppHeader />
+      <View className="px-4 pt-3 pb-2 bg-white border-b border-gray-100">
+        <Text className="text-xl font-bold text-gray-900">Account</Text>
       </View>
 
       <ScrollView className="flex-1 px-4 pt-6 bg-white" contentContainerClassName="pb-12">

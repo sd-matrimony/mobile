@@ -55,7 +55,7 @@ function ProfileSheet({ visible, onClose }: { visible: boolean; onClose: () => v
 
           <Pressable
             className="flex-row items-center gap-3 px-3 py-3.5 rounded-xl active:bg-gray-50"
-            onPress={() => handleNav(`/(user)/profile/${user?._id}`)}
+            onPress={() => { if (user?._id) handleNav(`/(user)/profile/${user._id}`) }}
           >
             <Ionicons name="person-outline" size={20} color="#6b7280" />
             <Text className="text-sm text-gray-700">My Profile</Text>
