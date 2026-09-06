@@ -79,7 +79,7 @@ function SignupScreen() {
       dob: "",
       maritalStatus: "Single",
       hasDisability: false,
-      contactDetails: { mobile: "", address: "" },
+      contactDetails: { mobile: "", address: "", place: "" },
       proffessionalDetails: {
         highestQualification: "",
         qualifications: "",
@@ -336,7 +336,7 @@ function SignupScreen() {
 
       {!isMini && (
         <View className="mb-6">
-          <Label>Address</Label>
+          <Label>Full Address</Label>
           <Controller
             control={control}
             name="contactDetails.address"
@@ -349,6 +349,25 @@ function SignupScreen() {
                 numberOfLines={3}
                 className="h-auto py-2 min-h-[72px]"
                 error={errors.contactDetails?.address?.message}
+              />
+            )}
+          />
+        </View>
+      )}
+
+      {!isMini && (
+        <View className="mb-6">
+          <Label>Place</Label>
+          <Controller
+            control={control}
+            name="contactDetails.place"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input
+                value={value ?? ""}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                placeholder="e.g. Chennai"
+                error={errors.contactDetails?.place?.message}
               />
             )}
           />

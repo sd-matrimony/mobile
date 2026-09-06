@@ -20,10 +20,29 @@ function toDateString(date: Date) {
   return `${y}-${m}-${d}`
 }
 
-function toTimeString(date: Date) {
-  const h = String(date.getHours()).padStart(2, "0")
+function to12HourLabel(date: Date) {
+  let h = date.getHours()
   const m = String(date.getMinutes()).padStart(2, "0")
-  return `${h}:${m}`
+  const period = h >= 12 ? "PM" : "AM"
+  h = h % 12 || 12
+  return `${h}:${m} ${period}`
+}
+
+function parseTimeValue(value: string) {
+  const match = value.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i)
+  const d = new Date()
+  if (match) {
+    let h = Number(match[1]) % 12
+    if (match[3].toUpperCase() === "PM") h += 12
+    d.setHours(h, Number(match[2]), 0, 0)
+    return d
+  }
+  const [h, m] = value.split(":").map(Number)
+  if (!Number.isNaN(h) && !Number.isNaN(m)) {
+    d.setHours(h, m, 0, 0)
+    return d
+  }
+  return d
 }
 
 export function DatePicker({ value, onChange, error }: DatePickerProps) {
@@ -95,22 +114,14 @@ export function DatePicker({ value, onChange, error }: DatePickerProps) {
 export function TimePicker({ value, onChange, error }: PickerProps) {
   const [show, setShow] = useState(false)
 
-  const date = (() => {
-    if (value) {
-      const [h, m] = value.split(":").map(Number)
-      const d = new Date()
-      d.setHours(h, m, 0, 0)
-      return d
-    }
-    return new Date()
-  })()
+  const date = value ? parseTimeValue(value) : new Date()
 
   function handleChange(event: DateTimePickerEvent, selected?: Date) {
     if (Platform.OS === "android") {
       setShow(false)
-      if (event.type === "set" && selected) onChange(toTimeString(selected))
+      if (event.type === "set" && selected) onChange(to12HourLabel(selected))
     } else {
-      if (selected) onChange(toTimeString(selected))
+      if (selected) onChange(to12HourLabel(selected))
     }
   }
 
@@ -137,7 +148,7 @@ export function TimePicker({ value, onChange, error }: PickerProps) {
           mode="time"
           display="default"
           onChange={handleChange}
-          is24Hour
+          is24Hour={false}
         />
       )}
 
@@ -158,7 +169,7 @@ export function TimePicker({ value, onChange, error }: PickerProps) {
               mode="time"
               display="spinner"
               onChange={handleChange}
-              is24Hour
+              is24Hour={false}
             />
           </View>
         </Modal>

@@ -19,6 +19,7 @@ export const contactDetailsSchema = z.object({
     .min(5, "Address must be at least 5 characters")
     .optional()
     .or(z.literal("")),
+  place: z.string().optional().or(z.literal("")),
 });
 
 export const professionalDetailsSchema = z
