@@ -17,7 +17,7 @@ type UserCardProps = {
 }
 
 export function UserCard({ user, onLike, onUnlike }: UserCardProps) {
-  const { data: likedUsers = [] } = useLikesList("liked")
+  const { data: likedUsers = [] } = useLikesList()
   const { mutate: addLiked } = useAddLiked()
   const { mutate: removeLiked } = useRemoveLiked()
 

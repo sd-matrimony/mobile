@@ -33,7 +33,7 @@ function ProfileScreen() {
   const { data: user, isLoading } = useUserDetails(id)
   const { data: userMini } = useUserDetailsMini()
   const { data: plan } = useCurrentPlan()
-  const { data: likedUsers = [] } = useLikesList("liked")
+  const { data: likedUsers = [] } = useLikesList()
 
   const { isPending: isLiking, mutate: addLiked } = useAddLiked()
   const { isPending: isUnliking, mutate: removeLiked } = useRemoveLiked()

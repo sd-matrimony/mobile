@@ -9,7 +9,7 @@ import { UserCard } from "@/components/user-profile/user-card"
 import { Toast } from "@/components/common/toast"
 
 function LikedScreen() {
-  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useLikesList("liked")
+  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useLikesList()
   const { show: showToast, message: toastMsg, visible: toastVisible, opacity: toastOpacity } = useToast()
 
   const onEndReached = useCallback(() => {

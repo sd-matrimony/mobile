@@ -27,16 +27,15 @@ export function useUsersList(filters?: Record<string, unknown>) {
   });
 }
 
-export function useLikesList(type: "liked" | "disliked") {
+export function useLikesList() {
   const limit = 50;
 
   return useInfiniteQuery<Partial<userT>[], Error, Partial<userT>[]>({
-    queryKey: ["likes-list", type],
+    queryKey: ["likes-list"],
     queryFn: ({ pageParam }) =>
       getLikesList({
         skip: ((pageParam as number) || 0) * limit,
         limit,
-        type,
       }),
     initialPageParam: 0,
     getNextPageParam: (lastPage, pages) =>
@@ -111,7 +110,7 @@ export function useAddLiked() {
   return useMutation({
     mutationFn: addLiked,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["likes-list", "liked"] });
+      queryClient.invalidateQueries({ queryKey: ["likes-list"] });
       queryClient.invalidateQueries({ queryKey: ["user-list", "approved"] });
     },
     onError: (error: Error) => {
@@ -126,7 +125,7 @@ export function useRemoveLiked() {
   return useMutation({
     mutationFn: removeLiked,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["likes-list", "liked"] });
+      queryClient.invalidateQueries({ queryKey: ["likes-list"] });
       queryClient.invalidateQueries({ queryKey: ["user-list", "approved"] });
     },
     onError: (error: Error) => {
