@@ -16,7 +16,7 @@ export default function MatchesScreen() {
 
   const filterActive = Object.keys(filters).length > 0
 
-  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useUsersList(filters)
+  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } = useUsersList(filters)
 
   return (
     <View className="flex-1 bg-white">
@@ -41,6 +41,7 @@ export default function MatchesScreen() {
         type="full"
         users={users}
         isLoading={isLoading}
+        refetch={refetch}
         hasNextPage={hasNextPage}
         isFetchingNextPage={isFetchingNextPage}
         fetchNextPage={fetchNextPage}

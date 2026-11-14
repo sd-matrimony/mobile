@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Alert, Pressable, ScrollView, Text, View, ActivityIndicator } from "react-native"
+import { Alert, Pressable, RefreshControl, ScrollView, Text, View, ActivityIndicator } from "react-native"
 import { useLocalSearchParams, router } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
 import { Image } from "expo-image"
@@ -27,10 +27,10 @@ const TABS: TabKey[] = ["personal", "family", "horoscope", "preferences"]
 function ProfileScreen() {
   const t = useTranslations()
   const { id } = useLocalSearchParams<{ id: string }>()
-  const { data: user, isLoading } = useUserDetails(id)
+  const { data: user, isLoading, refetch: refetchUser } = useUserDetails(id)
   const { data: userMini } = useUserDetailsMini()
-  const { data: plan } = useCurrentPlan()
-  const { data: likedUsers = [] } = useLikesList()
+  const { data: plan, refetch: refetchPlan } = useCurrentPlan()
+  const { data: likedUsers = [], refetch: refetchLikes } = useLikesList()
 
   const { isPending: isLiking, mutate: addLiked } = useAddLiked()
   const { isPending: isUnliking, mutate: removeLiked } = useRemoveLiked()
@@ -41,6 +41,16 @@ function ProfileScreen() {
   const [viewerIndex, setViewerIndex] = useState(0)
   const [viewerOpen, setViewerOpen] = useState(false)
   const { show: showToast, message: toastMsg, visible: toastVisible, opacity: toastOpacity } = useToast()
+  const [refreshing, setRefreshing] = useState(false)
+
+  async function onRefresh() {
+    setRefreshing(true)
+    try {
+      await Promise.all([refetchUser(), refetchPlan(), refetchLikes()])
+    } finally {
+      setRefreshing(false)
+    }
+  }
 
   if (isLoading) {
     return (
@@ -99,7 +109,11 @@ function ProfileScreen() {
         <Text className="text-lg font-semibold text-gray-900 flex-1" numberOfLines={1}>{user.fullName}</Text>
       </View>
 
-      <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 40 }}>
+      <ScrollView
+        className="flex-1"
+        contentContainerStyle={{ paddingBottom: 40 }}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#ec4899"]} tintColor="#ec4899" />}
+      >
         <View className="bg-white px-4 pt-5 pb-4 mb-3">
           <View className="items-center mb-4">
             <Pressable onPress={() => allImages.length > 0 && openViewer(allImages, 0)}>

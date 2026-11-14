@@ -8,7 +8,7 @@ import { UsersList } from "@/components/user-profile/users-list"
 
 function UnlockedScreen() {
   const t = useTranslations("shared.navbar")
-  const { data: users = [], isLoading } = useUnlockedProfiles()
+  const { data: users = [], isLoading, refetch } = useUnlockedProfiles()
 
   return (
     <View className="flex-1 bg-white">
@@ -23,6 +23,7 @@ function UnlockedScreen() {
         type="full"
         users={users}
         isLoading={isLoading}
+        refetch={refetch}
       />
     </View>
   )

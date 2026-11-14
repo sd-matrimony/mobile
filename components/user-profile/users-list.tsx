@@ -1,5 +1,5 @@
-import { useCallback } from "react"
-import { ActivityIndicator, FlatList, Text, View } from "react-native"
+import { useCallback, useState } from "react"
+import { ActivityIndicator, FlatList, RefreshControl, Text, View } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 
 import { useToast } from "@/hooks/use-toast"
@@ -16,11 +16,23 @@ type props = {
   isFetchingNextPage?: boolean
   hasNextPage?: boolean
   fetchNextPage?: () => void
+  refetch?: () => Promise<unknown>
 }
 
-export function UsersList({ type, canHide = false, users, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage }: props) {
+export function UsersList({ type, canHide = false, users, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage, refetch }: props) {
   const t = useTranslations("user")
   const { show: showToast, message: toastMsg, visible: toastVisible, opacity: toastOpacity } = useToast()
+  const [refreshing, setRefreshing] = useState(false)
+
+  const onRefresh = useCallback(async () => {
+    if (!refetch) return
+    setRefreshing(true)
+    try {
+      await refetch()
+    } finally {
+      setRefreshing(false)
+    }
+  }, [refetch])
 
   const onEndReached = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) fetchNextPage?.()
@@ -50,6 +62,11 @@ export function UsersList({ type, canHide = false, users, isLoading, isFetchingN
           contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32 }}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.5}
+          refreshControl={
+            refetch
+              ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#ec4899"]} tintColor="#ec4899" />
+              : undefined
+          }
           ListFooterComponent={
             isFetchingNextPage ? <ActivityIndicator color="#ec4899" style={{ paddingVertical: 16 }} /> : undefined
           }

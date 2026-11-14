@@ -8,7 +8,7 @@ import { UsersList } from "@/components/user-profile/users-list"
 
 function HiddenScreen() {
   const t = useTranslations("shared.navbar")
-  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useHiddenList()
+  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } = useHiddenList()
 
   return (
     <View className="flex-1 bg-white">
@@ -22,6 +22,7 @@ function HiddenScreen() {
         type="hidden"
         users={users}
         isLoading={isLoading}
+        refetch={refetch}
         hasNextPage={hasNextPage}
         isFetchingNextPage={isFetchingNextPage}
         fetchNextPage={fetchNextPage}

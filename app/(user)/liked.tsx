@@ -8,7 +8,7 @@ import { UsersList } from "@/components/user-profile/users-list"
 
 function LikedScreen() {
   const t = useTranslations("shared.navbar")
-  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useLikesList()
+  const { data: users = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } = useLikesList()
 
   return (
     <View className="flex-1 bg-white">
@@ -23,6 +23,7 @@ function LikedScreen() {
         type="liked"
         users={users}
         isLoading={isLoading}
+        refetch={refetch}
         hasNextPage={hasNextPage}
         isFetchingNextPage={isFetchingNextPage}
         fetchNextPage={fetchNextPage}
