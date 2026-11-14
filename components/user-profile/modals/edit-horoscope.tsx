@@ -2,15 +2,13 @@ import { useState } from "react"
 import { Alert, Pressable, Text, View } from "react-native"
 import { Controller, useForm } from "react-hook-form"
 import * as ExpoImagePicker from "expo-image-picker"
-import { useQueryClient } from "@tanstack/react-query"
 import { Ionicons } from "@expo/vector-icons"
 import { Image } from "expo-image"
 
-import { sendApiReq, endPoints } from "@/services"
 import { useStaticsAsOptions } from "@/hooks/use-general"
-import { useUpdateProfile } from "@/hooks/use-user"
+import { useUpdateProfile, useUploadImages } from "@/hooks/use-user"
 import { useTranslations } from "@/lib/i18n"
-import { getUserDetails } from "@/actions"
+import { compressImage } from "@/utils/compress-image"
 
 import { Select } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
@@ -29,7 +27,7 @@ export function EditHoroscopeModal({ user, id, onClose }: Props) {
   const [isUploadingPic, setIsUploadingPic] = useState(false)
 
   const { isPending, mutate: updateProfile } = useUpdateProfile()
-  const queryClient = useQueryClient()
+  const { mutateAsync: uploadImages } = useUploadImages()
 
   const nakshatraOptions = useStaticsAsOptions("nakshatra")
   const rasiOptions = useStaticsAsOptions("raasi")
@@ -62,17 +60,12 @@ export function EditHoroscopeModal({ user, id, onClose }: Props) {
     if (pendingPicUri) {
       setIsUploadingPic(true)
       try {
+        const uri = await compressImage(pendingPicUri)
         const formData = new FormData()
-        formData.append("images", { uri: pendingPicUri, type: "image/jpeg", name: "horoscope.jpg" } as unknown as Blob)
-        await sendApiReq({ url: endPoints.addImages, method: "PUT", data: formData })
-
-        const fresh = await queryClient.fetchQuery({
-          queryKey: ["user-details", id],
-          queryFn: () => getUserDetails(id),
-          staleTime: 0,
-        })
-        const newUrl = fresh?.images?.[fresh.images?.length - 1]
-        if (newUrl) vedicHoroscopePic = newUrl
+        formData.append("images", { uri, type: "image/jpeg", name: "horoscope.jpg" } as unknown as Blob)
+        formData.append("target", "horoscope")
+        const { urls } = await uploadImages(formData)
+        if (urls[0]) vedicHoroscopePic = urls[0]
       } catch {
         Alert.alert(t("user.toasts.imagesUpdateFailed"))
       } finally {

@@ -117,14 +117,18 @@ export function useUpdateProfile() {
   });
 }
 
+export function useUploadImages() {
+  return useMutation({ mutationFn: addImages });
+}
+
 export function useAddImages() {
   const t = useTranslations("user.toasts");
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: addImages,
-    onSuccess: (_res: unknown, variables: any) => {
-      queryClient.invalidateQueries({ queryKey: ["user-details", variables._id] });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["user-details"] });
       Alert.alert(t("imagesUpdated"));
     },
     onError: (error: Error) => {

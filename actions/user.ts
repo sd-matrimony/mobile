@@ -46,18 +46,19 @@ export function updateProfile(data: unknown) {
   });
 }
 
-export function addImages(data: unknown) {
-  return sendApiReq({
+export function addImages(data: FormData) {
+  return sendApiReq<{ message: string; urls: string[] }>({
     url: endPoints.addImages,
     method: "PUT",
     data,
   });
 }
 
-export function deleteImage(_id: string) {
+export function deleteImage(data: { url: string; _id?: string }) {
   return sendApiReq({
-    url: `${endPoints.deleteImage}/${_id}`,
+    url: endPoints.deleteImage,
     method: "DELETE",
+    data,
   });
 }
 

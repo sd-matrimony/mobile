@@ -7,6 +7,7 @@ import { Link } from "expo-router"
 
 import { signupSchema, type SignupInput } from "@/utils/user-schema"
 import { filterObj, validateIdentifier } from "@/utils"
+import { compressImage } from "@/utils/compress-image"
 
 import { useSignup, useIsExists, useRegisterImage } from "@/hooks/use-account"
 import { useStaticsAsOptions } from "@/hooks/use-general"
@@ -148,8 +149,9 @@ function SignupScreen() {
   }
 
   async function uploadUri(uri: string) {
+    const compressed = await compressImage(uri)
     const formData = new FormData()
-    formData.append("image", { uri, type: "image/jpeg", name: "image.jpg" } as any)
+    formData.append("image", { uri: compressed, type: "image/jpeg", name: "image.jpg" } as unknown as Blob)
     const { url } = await uploadImage(formData) as { url: string }
     return url
   }
