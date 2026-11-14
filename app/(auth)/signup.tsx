@@ -866,7 +866,7 @@ function SignupScreen() {
         </Text>
       </Pressable>
 
-      <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+      <Button loading={isPending} onPress={() => handleSubmit(onSubmit)()}>
         {t("shared.createUser.signUp")}
       </Button>
 

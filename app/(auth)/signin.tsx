@@ -81,7 +81,7 @@ function SigninScreen() {
         />
       </View>
 
-      <Button loading={isPending} onPress={handleSubmit(onSubmit)} className="mb-4">
+      <Button loading={isPending} onPress={() => handleSubmit(onSubmit)()} className="mb-4">
         {t("actions.signIn")}
       </Button>
 

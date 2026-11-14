@@ -97,7 +97,7 @@ function ResetPassScreen() {
         />
       </View>
 
-      <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+      <Button loading={isPending} onPress={() => handleSubmit(onSubmit)()}>
         {t("actions.confirm")}
       </Button>
     </ScrollView>

@@ -51,7 +51,7 @@ export function UsersList({ type, canHide = false, users, isLoading, isFetchingN
           onEndReached={onEndReached}
           onEndReachedThreshold={0.5}
           ListFooterComponent={
-            isFetchingNextPage ? <ActivityIndicator color="#ec4899" style={{ paddingVertical: 16 }} /> : null
+            isFetchingNextPage ? <ActivityIndicator color="#ec4899" style={{ paddingVertical: 16 }} /> : undefined
           }
           ListEmptyComponent={
             <View className="items-center justify-center py-24">

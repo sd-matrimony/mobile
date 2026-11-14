@@ -162,7 +162,7 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
                 <Text className="text-sm text-gray-500">{t("reset")}</Text>
               </Pressable>
             )}
-            <Pressable onPress={handleSubmit(onSubmit)}>
+            <Pressable onPress={() => handleSubmit(onSubmit)()}>
               <Text className="text-sm font-semibold text-pink-500">{tc("save")}</Text>
             </Pressable>
           </View>

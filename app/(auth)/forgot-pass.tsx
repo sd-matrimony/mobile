@@ -47,7 +47,7 @@ function ForgotPassScreen() {
         />
       </View>
 
-      <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+      <Button loading={isPending} onPress={() => handleSubmit(onSubmit)()}>
         {t("actions.submit")}
       </Button>
     </ScrollView>

@@ -1,4 +1,4 @@
-import { forwardRef, useState } from "react"
+import { forwardRef, useState, type ComponentRef } from "react"
 import { TextInput, View, Text, type TextInputProps } from "react-native"
 
 import { cn } from "@/lib/utils"
@@ -7,7 +7,7 @@ type InputProps = TextInputProps & {
   error?: string
 }
 
-export const Input = forwardRef<TextInput, InputProps>(
+export const Input = forwardRef<ComponentRef<typeof TextInput>, InputProps>(
   ({ className, error, style, onFocus, onBlur, ...props }, ref) => {
     const [focused, setFocused] = useState(false)
 

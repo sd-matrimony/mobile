@@ -67,7 +67,7 @@ function UpdatePasswordForm() {
               )}
             />
           </View>
-          <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+          <Button loading={isPending} onPress={() => handleSubmit(onSubmit)()}>
             {t("user.updatePass.submit")}
           </Button>
         </View>
@@ -115,7 +115,7 @@ function UpdateMobileForm() {
               )}
             />
           </View>
-          <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+          <Button loading={isPending} onPress={() => handleSubmit(onSubmit)()}>
             {t("user.confirmUpdate.trigger")}
           </Button>
         </View>
@@ -163,7 +163,7 @@ function UpdateEmailForm() {
               )}
             />
           </View>
-          <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
+          <Button loading={isPending} onPress={() => handleSubmit(onSubmit)()}>
             {t("user.confirmUpdate.trigger")}
           </Button>
         </View>
