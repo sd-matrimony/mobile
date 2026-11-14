@@ -1,4 +1,4 @@
-import { type InfiniteData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type InfiniteData, type QueryClient, useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert } from "react-native";
 
 import {
@@ -7,6 +7,15 @@ import {
   unlockProfile, getCurrentPlan, getHiddenList, hideProfile, unhideProfile,
 } from "@/actions";
 import { useTranslations } from "@/lib/i18n";
+
+function uniqueById(users: Partial<userT>[]) {
+  const seen = new Set<string>();
+  return users.filter((user) => {
+    if (!user._id || seen.has(user._id)) return false;
+    seen.add(user._id);
+    return true;
+  });
+}
 
 export function useUsersList(filters?: Record<string, unknown>) {
   const limit = 50;
@@ -23,7 +32,7 @@ export function useUsersList(filters?: Record<string, unknown>) {
     initialPageParam: 0,
     getNextPageParam: (lastPage, pages) =>
       lastPage.length === limit ? pages.length : undefined,
-    select: (data) => data?.pages?.flat() as Partial<userT>[],
+    select: (data) => uniqueById(data?.pages?.flat() ?? []),
     enabled: !!filters,
   });
 }
@@ -41,7 +50,7 @@ export function useLikesList() {
     initialPageParam: 0,
     getNextPageParam: (lastPage, pages) =>
       lastPage.length === limit ? pages.length : undefined,
-    select: (data) => data?.pages?.flat() as Partial<userT>[],
+    select: (data) => uniqueById(data?.pages?.flat() ?? []),
   });
 }
 
@@ -58,7 +67,7 @@ export function useHiddenList() {
     initialPageParam: 0,
     getNextPageParam: (lastPage, pages) =>
       lastPage.length === limit ? pages.length : undefined,
-    select: (data) => data?.pages?.flat() as Partial<userT>[],
+    select: (data) => uniqueById(data?.pages?.flat() ?? []),
   });
 }
 
@@ -124,17 +133,28 @@ export function useAddImages() {
   });
 }
 
+function setLikedFlag(queryClient: QueryClient, userId: string, isLiked: boolean) {
+  const mark = (user: Partial<userT>) => user._id === userId ? { ...user, isLiked } : user;
+
+  queryClient.setQueriesData<InfiniteData<Partial<userT>[]>>({ queryKey: ["user-list", "approved"] }, (old) => old && {
+    ...old,
+    pages: old.pages.map((page) => page.map(mark)),
+  });
+  queryClient.setQueryData<Partial<userT>[]>(["unlocked-profiles"], (old) => old?.map(mark));
+}
+
 export function useAddLiked() {
   const t = useTranslations("user.toasts");
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: addLiked,
+    onMutate: ({ userId }) => setLikedFlag(queryClient, userId, true),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["likes-list"] });
-      queryClient.invalidateQueries({ queryKey: ["user-list", "approved"] });
     },
-    onError: (error: Error) => {
+    onError: (error: Error, { userId }) => {
+      setLikedFlag(queryClient, userId, false);
       Alert.alert(error?.message || t("addToLikedFailed"));
     },
   });
@@ -146,11 +166,12 @@ export function useRemoveLiked() {
 
   return useMutation({
     mutationFn: removeLiked,
+    onMutate: ({ userId }) => setLikedFlag(queryClient, userId, false),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["likes-list"] });
-      queryClient.invalidateQueries({ queryKey: ["user-list", "approved"] });
     },
-    onError: (error: Error) => {
+    onError: (error: Error, { userId }) => {
+      setLikedFlag(queryClient, userId, true);
       Alert.alert(error?.message || t("removeFromLikedFailed"));
     },
   });

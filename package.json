@@ -17,6 +17,7 @@
     "@react-navigation/bottom-tabs": "^7.21.0",
     "@react-navigation/elements": "^2.9.45",
     "@react-navigation/native": "^7.5.1",
+    "@shopify/flash-list": "2.3.2",
     "@tanstack/react-query": "^5.107.1",
     "@types/tough-cookie": "^4.0.5",
     "axios": "^1.14.0",

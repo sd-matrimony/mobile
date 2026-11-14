@@ -1,35 +1,27 @@
-import { useMemo } from "react"
+import { memo } from "react"
 import { View, Text, Pressable } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { Image } from "expo-image"
 import { Link } from "expo-router"
 
-import { useAddLiked, useRemoveLiked, useLikesList, useHideProfile, useUnhideProfile } from "@/hooks/use-user"
 import { useTranslations } from "@/lib/i18n"
 import { getAge, isPlanActive } from "@/utils"
 
 export type userListTypeT = "full" | "liked" | "hidden"
 
 type UserCardProps = {
-  user: Partial<userT> & { isHidden?: boolean }
+  user: Partial<userT>
   type?: userListTypeT
   canHide?: boolean
-  onLike?: () => void
-  onUnlike?: () => void
-  onHide?: () => void
-  onUnhide?: () => void
+  onToggleLike?: (userId: string, isLiked: boolean) => void
+  onHide?: (userId: string) => void
+  onUnhide?: (userId: string) => void
 }
 
-export function UserCard({ user, type = "full", canHide = false, onLike, onUnlike, onHide, onUnhide }: UserCardProps) {
+export const UserCard = memo(function UserCard({ user, type = "full", canHide = false, onToggleLike, onHide, onUnhide }: UserCardProps) {
   const t = useTranslations("user.userCard")
-  const { data: likedUsers = [] } = useLikesList()
-  const { mutate: addLiked } = useAddLiked()
-  const { mutate: removeLiked } = useRemoveLiked()
-  const { mutate: hide } = useHideProfile()
-  const { mutate: unhide } = useUnhideProfile()
 
-  const likedIds = useMemo(() => new Set(likedUsers.map((u) => u._id)), [likedUsers])
-  const isLiked = likedIds.has(user._id)
+  const isLiked = type === "liked" || !!user.isLiked
   const isHidden = type === "hidden" || !!user.isHidden
   const hasPlan = isPlanActive(user.currentPlan?.expiryDate)
 
@@ -48,26 +40,15 @@ export function UserCard({ user, type = "full", canHide = false, onLike, onUnlik
   ]
 
   function handleLike() {
-    if (!user._id) return
-    if (isLiked) {
-      removeLiked({ userId: user._id })
-      onUnlike?.()
-    } else {
-      addLiked({ userId: user._id })
-      onLike?.()
-    }
+    if (user._id) onToggleLike?.(user._id, isLiked)
   }
 
   function handleHide() {
-    if (!user._id) return
-    hide({ userId: user._id })
-    onHide?.()
+    if (user._id) onHide?.(user._id)
   }
 
   function handleUnhide() {
-    if (!user._id) return
-    unhide({ userId: user._id })
-    onUnhide?.()
+    if (user._id) onUnhide?.(user._id)
   }
 
   return (
@@ -79,7 +60,14 @@ export function UserCard({ user, type = "full", canHide = false, onLike, onUnlik
         <Pressable className="flex-row active:opacity-80">
           <View>
             {imgUri ? (
-              <Image source={{ uri: imgUri }} style={{ width: 120, height: 160 }} contentFit="cover" />
+              <Image
+                source={{ uri: imgUri }}
+                recyclingKey={user._id}
+                style={{ width: 120, height: 160, backgroundColor: "#fdf2f8" }}
+                contentFit="cover"
+                transition={150}
+                cachePolicy="memory-disk"
+              />
             ) : (
               <View style={{ width: 120, height: 160 }} className="bg-pink-50 items-center justify-center">
                 <Ionicons name="person" size={44} color="#f9a8d4" />
@@ -167,4 +155,4 @@ export function UserCard({ user, type = "full", canHide = false, onLike, onUnlik
       </View>
     </View>
   )
-}
+})

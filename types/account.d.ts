@@ -93,6 +93,8 @@ type userT = {
   isVerified: boolean;
   currentPlan: currentPlanT;
   hasFullAccess?: boolean;
+  isLiked?: boolean;
+  isHidden?: boolean;
 };
 
 type userMiniT = Pick<userT, "_id" | "email" | "contactDetails" | "fullName" | "gender" | "isVerified"> & {
