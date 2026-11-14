@@ -5,7 +5,7 @@ import { Image } from "expo-image"
 import { Link } from "expo-router"
 
 import { useTranslations } from "@/lib/i18n"
-import { getAge, isPlanActive } from "@/utils"
+import { cloudinaryThumb, getAge, isPlanActive } from "@/utils"
 
 export type userListTypeT = "full" | "liked" | "hidden"
 
@@ -26,7 +26,7 @@ export const UserCard = memo(function UserCard({ user, type = "full", canHide = 
   const hasPlan = isPlanActive(user.currentPlan?.expiryDate)
 
   const age = user.dob ? getAge(user.dob) : null
-  const imgUri = user.profileImg ?? null
+  const imgUri = cloudinaryThumb(user.profileImg, 240, 320) ?? null
 
   const details: { icon: keyof typeof Ionicons.glyphMap, label: string, value: string | null }[] = [
     { icon: "calendar-outline", label: t("age"), value: age ? `${age} ${t("years")}` : null },
