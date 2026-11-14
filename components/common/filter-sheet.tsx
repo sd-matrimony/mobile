@@ -10,6 +10,7 @@ import { useStaticsAsOptions } from "@/hooks/use-general"
 import { Select, type SelectOption } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useTranslations } from "@/lib/i18n"
 
 const ageRangeOptions: SelectOption[] = [
   { label: "Below 25", value: "below_25" },
@@ -27,7 +28,6 @@ const salaryRangeOptions: SelectOption[] = [
 ]
 
 const maritalStatusOptions: SelectOption[] = [
-  { label: "Any", value: "" },
   { label: "Single", value: "Single" },
   { label: "Divorced", value: "Divorced" },
   { label: "Widowed", value: "Widowed" },
@@ -71,9 +71,6 @@ const defaultValues: FilterValues = {
   lagna: "",
 }
 
-function toAny(opts: SelectOption[]): SelectOption[] {
-  return [{ label: "Any", value: "" }, ...opts]
-}
 
 function buildPayload(prefs: Pick<userT, "partnerPreferences"> & { dob: string }): FilterValues {
   const p = prefs.partnerPreferences
@@ -114,6 +111,10 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
     isLoadingMini ? "" : userMini?._id ?? ""
   )
   const isLoadingPreferences = isLoadingMini || isLoadingPrefs
+  const t = useTranslations("user.filters")
+  const tc = useTranslations("common")
+  const any = t("fields.any")
+  const toAny = (opts: SelectOption[]): SelectOption[] => [{ label: any, value: "" }, ...opts]
 
   const educationOptions = toAny(useStaticsAsOptions("educationLevels"))
   const sectorOptions = toAny(useStaticsAsOptions("sectors"))
@@ -153,23 +154,23 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
       <View style={{ backgroundColor: "#ffffff", borderTopLeftRadius: 20, borderTopRightRadius: 20, boxShadow: "0 -4px 20px rgba(0,0,0,0.1)", maxHeight: "85%" }}>
         <View className="flex-row items-center justify-between px-5 py-4 border-b border-gray-100">
           <Text className="text-base font-semibold text-gray-900">
-            Filters {hasFilters && <Text className="text-xs font-normal text-gray-400">(Applied)</Text>}
+            {t("title")} {hasFilters && <Text className="text-xs font-normal text-gray-400">{t("applied")}</Text>}
           </Text>
           <View className="flex-row items-center gap-3">
             {hasFilters && (
               <Pressable onPress={onReset}>
-                <Text className="text-sm text-gray-500">Reset</Text>
+                <Text className="text-sm text-gray-500">{t("reset")}</Text>
               </Pressable>
             )}
             <Pressable onPress={handleSubmit(onSubmit)}>
-              <Text className="text-sm font-semibold text-pink-500">Save</Text>
+              <Text className="text-sm font-semibold text-pink-500">{tc("save")}</Text>
             </Pressable>
           </View>
         </View>
 
         <ScrollView className="px-5" contentContainerClassName="py-4 gap-4">
           <View>
-            <Label>Salary Range</Label>
+            <Label>{t("fields.salaryRange")}</Label>
             <Controller
               control={control}
               name="salaryRange"
@@ -181,7 +182,7 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
                     onChange(v)
                     setValue("minSalary", "")
                   }}
-                  placeholder="Any"
+                  placeholder={any}
                 />
               )}
             />
@@ -189,12 +190,12 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
 
           <View className="flex-row items-center gap-2">
             <View className="flex-1 h-px bg-gray-200" />
-            <Text className="text-xs text-gray-400">or</Text>
+            <Text className="text-xs text-gray-400">{t("or")}</Text>
             <View className="flex-1 h-px bg-gray-200" />
           </View>
 
           <View>
-            <Label>Min Salary (₹)</Label>
+            <Label>{t("fields.minSalary")}</Label>
             <Controller
               control={control}
               name="minSalary"
@@ -214,7 +215,7 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
 
           {/* Age */}
           <View>
-            <Label>Age Range</Label>
+            <Label>{t("fields.ageRange")}</Label>
             <Controller
               control={control}
               name="ageRange"
@@ -227,7 +228,7 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
                     setValue("minAge", "")
                     setValue("maxAge", "")
                   }}
-                  placeholder="Any"
+                  placeholder={any}
                 />
               )}
             />
@@ -235,13 +236,13 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
 
           <View className="flex-row items-center gap-2">
             <View className="flex-1 h-px bg-gray-200" />
-            <Text className="text-xs text-gray-400">or</Text>
+            <Text className="text-xs text-gray-400">{t("or")}</Text>
             <View className="flex-1 h-px bg-gray-200" />
           </View>
 
           <View className="flex-row gap-3">
             <View className="flex-1">
-              <Label>Min Age</Label>
+              <Label>{t("fields.minAge")}</Label>
               <Controller
                 control={control}
                 name="minAge"
@@ -257,7 +258,7 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
               />
             </View>
             <View className="flex-1">
-              <Label>Max Age</Label>
+              <Label>{t("fields.maxAge")}</Label>
               <Controller
                 control={control}
                 name="maxAge"
@@ -277,111 +278,111 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
           <View className="h-px bg-gray-100" />
 
           <View>
-            <Label>Marital Status</Label>
+            <Label>{t("fields.maritalStatus")}</Label>
             <Controller
               control={control}
               name="maritalStatus"
               render={({ field: { onChange, value } }) => (
-                <Select options={maritalStatusOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={toAny(maritalStatusOptions)} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Min Qualification</Label>
+            <Label>{t("fields.minQualification")}</Label>
             <Controller
               control={control}
               name="minQualification"
               render={({ field: { onChange, value } }) => (
-                <Select options={educationOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={educationOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Sector</Label>
+            <Label>{t("fields.sector")}</Label>
             <Controller
               control={control}
               name="sector"
               render={({ field: { onChange, value } }) => (
-                <Select options={sectorOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={sectorOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Profession</Label>
+            <Label>{t("fields.profession")}</Label>
             <Controller
               control={control}
               name="profession"
               render={({ field: { onChange, value } }) => (
-                <Select options={professionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={professionOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Mother Tongue</Label>
+            <Label>{t("fields.motherTongue")}</Label>
             <Controller
               control={control}
               name="motherTongue"
               render={({ field: { onChange, value } }) => (
-                <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Religion</Label>
+            <Label>{t("fields.religion")}</Label>
             <Controller
               control={control}
               name="religion"
               render={({ field: { onChange, value } }) => (
-                <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Caste</Label>
+            <Label>{t("fields.caste")}</Label>
             <Controller
               control={control}
               name="caste"
               render={({ field: { onChange, value } }) => (
-                <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Rasi</Label>
+            <Label>{t("fields.rasi")}</Label>
             <Controller
               control={control}
               name="rasi"
               render={({ field: { onChange, value } }) => (
-                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Nakshatra</Label>
+            <Label>{t("fields.nakshatra")}</Label>
             <Controller
               control={control}
               name="nakshatra"
               render={({ field: { onChange, value } }) => (
-                <Select options={nakshatraOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={nakshatraOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View>
-            <Label>Lagna</Label>
+            <Label>{t("fields.lagna")}</Label>
             <Controller
               control={control}
               name="lagna"
               render={({ field: { onChange, value } }) => (
-                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
@@ -393,7 +394,7 @@ export function FilterSheet({ visible, onClose, onSave, hasFilters }: FilterShee
           >
             {isLoadingPreferences
               ? <ActivityIndicator size="small" color="#ec4899" />
-              : <Text className="text-sm text-pink-500 font-medium">Apply Your Preferences</Text>
+              : <Text className="text-sm text-pink-500 font-medium">{t("applyPreferences")}</Text>
             }
           </Pressable>
 

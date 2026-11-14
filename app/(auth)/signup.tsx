@@ -18,22 +18,10 @@ import { Button } from "@/components/ui/button"
 import { Select } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useTranslations } from "@/lib/i18n"
 
-const genderOptions = [
-  { label: "Male", value: "Male" },
-  { label: "Female", value: "Female" },
-]
-
-const maritalStatusOptions = [
-  { label: "Single", value: "Single" },
-  { label: "Divorced", value: "Divorced" },
-  { label: "Widowed", value: "Widowed" },
-]
-
-const houseTypeOptions = [
-  { label: "Own", value: "Own" },
-  { label: "Rented", value: "Rented" },
-]
+const genderOptions = ["Male", "Female"].map(v => ({ label: v, value: v }))
+const maritalStatusOptions = ["Single", "Divorced", "Widowed"].map(v => ({ label: v, value: v }))
 
 function SectionHeader({ title }: { title: string }) {
   return (
@@ -44,6 +32,12 @@ function SectionHeader({ title }: { title: string }) {
 }
 
 function SignupScreen() {
+  const t = useTranslations()
+  const any = t("shared.userProfile.partner.fields.any")
+  const houseTypeOptions = [
+    { label: t("shared.userProfile.other.fields.own"), value: "Own" },
+    { label: t("shared.userProfile.other.fields.rented"), value: "Rented" },
+  ]
   const [showPass, setShowPass] = useState(false)
   const [isMini, setIsMini] = useState(true)
   const [profileImg, setProfileImg] = useState("")
@@ -144,9 +138,9 @@ function SignupScreen() {
     }
     const { isExists } = await checkExists(val) as any
     if (isExists) {
-      const msg = field === "email" ? "Email already exists" : "Mobile number already exists"
+      const msg = t("shared.createUser.alreadyExists", { field: field === "email" ? t("shared.createUser.emailLabel") : t("shared.createUser.mobileLabel") })
       setError(field as any, { message: msg })
-      Alert.alert("Already registered", msg)
+      Alert.alert(msg)
       return false
     }
     clearErrors(field as any)
@@ -163,7 +157,7 @@ function SignupScreen() {
   const onSubmit = async (data: SignupInput) => {
     const { email, contactDetails } = data
     if (!email && !contactDetails?.mobile) {
-      Alert.alert("Required", "Either email or mobile number is required")
+      Alert.alert(t("shared.createUser.eitherEmailOrMobileRequired"))
       return
     }
     if (email) {
@@ -196,24 +190,24 @@ function SignupScreen() {
 
   return (
     <ScrollView className="flex-1 px-6 bg-white" contentContainerClassName="pb-12 pt-8">
-      <Text className="text-3xl font-bold text-gray-900 mb-2">Create account</Text>
-      <Text className="text-gray-500 mb-6">Fill in your details to register</Text>
+      <Text className="text-3xl font-bold text-gray-900 mb-2">{t("auth.signup.title")}</Text>
+      <Text className="text-gray-500 mb-6">{t("auth.tagline")}</Text>
 
       <View className="mb-6">
-        <Label>Profile Photo</Label>
+        <Label>{t("shared.createUserFields.profileImg")}</Label>
         <View className="mt-1 mb-4">
-          <ImagePicker value={profileImg} onChange={setProfileImg} label="Add photo" />
+          <ImagePicker value={profileImg} onChange={setProfileImg} label={t("shared.userProfile.sidebar.addImage.title")} />
         </View>
-        <Label>Additional Photos</Label>
+        <Label>{t("shared.createUserFields.images")}</Label>
         <View className="mt-1">
           <MultiImagePicker value={images} onChange={setImages} />
         </View>
       </View>
 
-      <SectionHeader title="Account Details" />
+      <SectionHeader title={t("shared.createUser.sections.account")} />
 
       <View className="mb-4">
-        <Label>Email</Label>
+        <Label>{t("shared.createUserFields.email")}</Label>
         <Controller
           control={control}
           name="email"
@@ -231,7 +225,7 @@ function SignupScreen() {
       </View>
 
       <View className="mb-6">
-        <Label required>Password</Label>
+        <Label required>{t("shared.createUserFields.password")}</Label>
         <Controller
           control={control}
           name="password"
@@ -252,10 +246,10 @@ function SignupScreen() {
         />
       </View>
 
-      <SectionHeader title="Personal Details" />
+      <SectionHeader title={t("shared.createUser.sections.personal")} />
 
       <View className="mb-4">
-        <Label required>Full Name</Label>
+        <Label required>{t("shared.createUserFields.fullName")}</Label>
         <Controller
           control={control}
           name="fullName"
@@ -266,18 +260,18 @@ function SignupScreen() {
       </View>
 
       <View className="mb-4">
-        <Label required>Gender</Label>
+        <Label required>{t("shared.createUserFields.gender")}</Label>
         <Controller
           control={control}
           name="gender"
           render={({ field: { onChange, value } }) => (
-            <Select options={genderOptions} value={value} onValueChange={onChange} placeholder="Select gender" error={errors.gender?.message} />
+            <Select options={genderOptions} value={value} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.gender") })} error={errors.gender?.message} />
           )}
         />
       </View>
 
       <View className="mb-4">
-        <Label required>Date of Birth</Label>
+        <Label required>{t("shared.createUserFields.dob")}</Label>
         <Controller
           control={control}
           name="dob"
@@ -292,7 +286,7 @@ function SignupScreen() {
       </View>
 
       <View className="mb-4">
-        <Label required>Marital Status</Label>
+        <Label required>{t("shared.createUserFields.maritalStatus")}</Label>
         <Controller
           control={control}
           name="maritalStatus"
@@ -308,16 +302,16 @@ function SignupScreen() {
             control={control}
             name="hasDisability"
             render={({ field: { onChange, value } }) => (
-              <Checkbox checked={value} onCheckedChange={onChange} label="Has disability" />
+              <Checkbox checked={value} onCheckedChange={onChange} label={t("shared.createUserFields.hasDisability")} />
             )}
           />
         </View>
       )}
 
-      <SectionHeader title="Contact Details" />
+      <SectionHeader title={t("shared.createUser.sections.contact")} />
 
       <View className="mb-4">
-        <Label required>Mobile Number</Label>
+        <Label required>{t("shared.createUserFields.contactDetails.mobile")}</Label>
         <Controller
           control={control}
           name="contactDetails.mobile"
@@ -336,7 +330,7 @@ function SignupScreen() {
 
       {!isMini && (
         <View className="mb-6">
-          <Label>Full Address</Label>
+          <Label>{t("shared.createUserFields.contactDetails.address")}</Label>
           <Controller
             control={control}
             name="contactDetails.address"
@@ -357,7 +351,7 @@ function SignupScreen() {
 
       {!isMini && (
         <View className="mb-6">
-          <Label>Place</Label>
+          <Label>{t("shared.createUserFields.contactDetails.place")}</Label>
           <Controller
             control={control}
             name="contactDetails.place"
@@ -366,7 +360,7 @@ function SignupScreen() {
                 value={value ?? ""}
                 onChangeText={onChange}
                 onBlur={onBlur}
-                placeholder="e.g. Chennai"
+                placeholder={t("shared.createUserFieldPlaceholders.contactDetails.place")}
                 error={errors.contactDetails?.place?.message}
               />
             )}
@@ -374,21 +368,21 @@ function SignupScreen() {
         </View>
       )}
 
-      <SectionHeader title="Professional Details" />
+      <SectionHeader title={t("shared.createUser.sections.professional")} />
 
       <View className="mb-4">
-        <Label required>Highest Qualification</Label>
+        <Label required>{t("shared.createUserFields.proffessionalDetails.highestQualification")}</Label>
         <Controller
           control={control}
           name="proffessionalDetails.highestQualification"
           render={({ field: { onChange, value } }) => (
-            <Select options={educationOptions} value={value} onValueChange={onChange} placeholder="Select qualification" error={errors.proffessionalDetails?.highestQualification?.message} />
+            <Select options={educationOptions} value={value} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.proffessionalDetails.highestQualification") })} error={errors.proffessionalDetails?.highestQualification?.message} />
           )}
         />
       </View>
 
       <View className="mb-4">
-        <Label required>Qualifications (details)</Label>
+        <Label required>{t("shared.createUserFields.proffessionalDetails.qualifications")}</Label>
         <Controller
           control={control}
           name="proffessionalDetails.qualifications"
@@ -399,29 +393,29 @@ function SignupScreen() {
       </View>
 
       <View className="mb-4">
-        <Label required>Sector</Label>
+        <Label required>{t("shared.createUserFields.proffessionalDetails.sector")}</Label>
         <Controller
           control={control}
           name="proffessionalDetails.sector"
           render={({ field: { onChange, value } }) => (
-            <Select options={sectorOptions} value={value} onValueChange={onChange} placeholder="Select sector" error={errors.proffessionalDetails?.sector?.message} />
+            <Select options={sectorOptions} value={value} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.proffessionalDetails.sector") })} error={errors.proffessionalDetails?.sector?.message} />
           )}
         />
       </View>
 
       <View className="mb-4">
-        <Label required>Profession</Label>
+        <Label required>{t("shared.createUserFields.proffessionalDetails.profession")}</Label>
         <Controller
           control={control}
           name="proffessionalDetails.profession"
           render={({ field: { onChange, value } }) => (
-            <Select options={professionOptions} value={value} onValueChange={onChange} placeholder="Select profession" error={(errors.proffessionalDetails?.profession as any)?.message} />
+            <Select options={professionOptions} value={value} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.proffessionalDetails.profession") })} error={(errors.proffessionalDetails?.profession as any)?.message} />
           )}
         />
       </View>
 
       <View className="mb-4">
-        <Label required>Company Name</Label>
+        <Label required>{t("shared.createUserFields.proffessionalDetails.companyName")}</Label>
         <Controller
           control={control}
           name="proffessionalDetails.companyName"
@@ -433,7 +427,7 @@ function SignupScreen() {
 
       {!isMini && (
         <View className="mb-4">
-          <Label>Company Location</Label>
+          <Label>{t("shared.createUserFields.proffessionalDetails.companyLocation")}</Label>
           <Controller
             control={control}
             name="proffessionalDetails.companyLocation"
@@ -445,7 +439,7 @@ function SignupScreen() {
       )}
 
       <View className="mb-6">
-        <Label required>Salary per Month (₹)</Label>
+        <Label required>{t("shared.createUserFields.proffessionalDetails.salary")}</Label>
         <Controller
           control={control}
           name="proffessionalDetails.salary"
@@ -461,10 +455,10 @@ function SignupScreen() {
         />
       </View>
 
-      <SectionHeader title="Family Details" />
+      <SectionHeader title={t("shared.createUser.sections.family")} />
 
       <View className="mb-4">
-        <Label required>Father's Name</Label>
+        <Label required>{t("shared.createUserFields.familyDetails.fatherName")}</Label>
         <Controller
           control={control}
           name="familyDetails.fatherName"
@@ -475,7 +469,7 @@ function SignupScreen() {
       </View>
 
       <View className="mb-4">
-        <Label required>Mother's Name</Label>
+        <Label required>{t("shared.createUserFields.familyDetails.motherName")}</Label>
         <Controller
           control={control}
           name="familyDetails.motherName"
@@ -493,7 +487,7 @@ function SignupScreen() {
                 control={control}
                 name="familyDetails.isFatherAlive"
                 render={({ field: { onChange, value } }) => (
-                  <Checkbox checked={value} onCheckedChange={onChange} label="Father alive" />
+                  <Checkbox checked={value} onCheckedChange={onChange} label={t("shared.createUserFields.familyDetails.isFatherAlive")} />
                 )}
               />
             </View>
@@ -502,7 +496,7 @@ function SignupScreen() {
                 control={control}
                 name="familyDetails.isMotherAlive"
                 render={({ field: { onChange, value } }) => (
-                  <Checkbox checked={value} onCheckedChange={onChange} label="Mother alive" />
+                  <Checkbox checked={value} onCheckedChange={onChange} label={t("shared.createUserFields.familyDetails.isMotherAlive")} />
                 )}
               />
             </View>
@@ -510,7 +504,7 @@ function SignupScreen() {
 
           <View className="mb-4 flex-row gap-4">
             <View className="flex-1">
-              <Label>Brothers</Label>
+              <Label>{t("shared.createUserFields.familyDetails.noOfBrothers")}</Label>
               <Controller
                 control={control}
                 name="familyDetails.noOfBrothers"
@@ -520,7 +514,7 @@ function SignupScreen() {
               />
             </View>
             <View className="flex-1">
-              <Label>Sisters</Label>
+              <Label>{t("shared.createUserFields.familyDetails.noOfSisters")}</Label>
               <Controller
                 control={control}
                 name="familyDetails.noOfSisters"
@@ -532,7 +526,7 @@ function SignupScreen() {
           </View>
 
           <View className="mb-6">
-            <Label>Birth Order</Label>
+            <Label>{t("shared.createUserFields.familyDetails.birthOrder")}</Label>
             <Controller
               control={control}
               name="familyDetails.birthOrder"
@@ -546,43 +540,43 @@ function SignupScreen() {
 
       {!isMini && (
         <>
-          <SectionHeader title="Horoscope Details" />
+          <SectionHeader title={t("shared.createUser.sections.horoscope")} />
 
           <View className="mb-4">
-            <Label>Nakshatra</Label>
+            <Label>{t("shared.createUserFields.vedicHoroscope.nakshatra")}</Label>
             <Controller
               control={control}
               name="vedicHoroscope.nakshatra"
               render={({ field: { onChange, value } }) => (
-                <Select options={nakshatraOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select nakshatra" />
+                <Select options={nakshatraOptions} value={value ?? ""} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.vedicHoroscope.nakshatra") })} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Rasi</Label>
+            <Label>{t("shared.createUserFields.vedicHoroscope.rasi")}</Label>
             <Controller
               control={control}
               name="vedicHoroscope.rasi"
               render={({ field: { onChange, value } }) => (
-                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select rasi" />
+                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.vedicHoroscope.rasi") })} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Lagna</Label>
+            <Label>{t("shared.createUserFields.vedicHoroscope.lagna")}</Label>
             <Controller
               control={control}
               name="vedicHoroscope.lagna"
               render={({ field: { onChange, value } }) => (
-                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select lagna" />
+                <Select options={raasiOptions} value={value ?? ""} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.vedicHoroscope.lagna") })} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Dasha Period</Label>
+            <Label>{t("shared.createUserFields.vedicHoroscope.dashaPeriod")}</Label>
             <Controller
               control={control}
               name="vedicHoroscope.dashaPeriod"
@@ -593,7 +587,7 @@ function SignupScreen() {
           </View>
 
           <View className="mb-4">
-            <Label>Place of Birth</Label>
+            <Label>{t("shared.createUserFields.vedicHoroscope.placeOfBirth")}</Label>
             <Controller
               control={control}
               name="vedicHoroscope.placeOfBirth"
@@ -604,7 +598,7 @@ function SignupScreen() {
           </View>
 
           <View className="mb-4">
-            <Label>Time of Birth</Label>
+            <Label>{t("shared.createUserFields.vedicHoroscope.timeOfBirth")}</Label>
             <Controller
               control={control}
               name="vedicHoroscope.timeOfBirth"
@@ -615,7 +609,7 @@ function SignupScreen() {
           </View>
 
           <View className="mb-6">
-            <Label>Dosham</Label>
+            <Label>{t("shared.createUserFields.vedicHoroscope.dosham")}</Label>
             <Controller
               control={control}
               name="vedicHoroscope.dosham"
@@ -626,60 +620,60 @@ function SignupScreen() {
           </View>
 
           <View className="mb-6">
-            <Label>Horoscope Photo</Label>
+            <Label>{t("shared.createUserFields.vedicHoroscope.vedicHoroscopePic")}</Label>
             <View className="mt-1">
-              <ImagePicker value={horoscopePic} onChange={setHoroscopePic} label="Add photo" />
+              <ImagePicker value={horoscopePic} onChange={setHoroscopePic} label={t("shared.userProfile.sidebar.addImage.title")} />
             </View>
           </View>
 
-          <SectionHeader title="Other Details" />
+          <SectionHeader title={t("shared.createUser.sections.other")} />
 
           <View className="mb-4">
-            <Label>Caste</Label>
+            <Label>{t("shared.createUserFields.otherDetails.caste")}</Label>
             <Controller
               control={control}
               name="otherDetails.caste"
               render={({ field: { onChange, value } }) => (
-                <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select caste" />
+                <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.otherDetails.caste") })} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Sub Caste</Label>
+            <Label>{t("shared.createUser.subCaste")}</Label>
             <Controller
               control={control}
               name="otherDetails.subCaste"
               render={({ field: { onChange, onBlur, value } }) => (
-                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="Enter sub caste" />
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder={t("shared.createUser.selectSubCaste")} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Mother Tongue</Label>
+            <Label>{t("shared.createUserFields.otherDetails.motherTongue")}</Label>
             <Controller
               control={control}
               name="otherDetails.motherTongue"
               render={({ field: { onChange, value } }) => (
-                <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select language" />
+                <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.otherDetails.motherTongue") })} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Religion</Label>
+            <Label>{t("shared.createUserFields.otherDetails.religion")}</Label>
             <Controller
               control={control}
               name="otherDetails.religion"
               render={({ field: { onChange, value } }) => (
-                <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select religion" />
+                <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.otherDetails.religion") })} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Height</Label>
+            <Label>{t("shared.createUserFields.otherDetails.height")}</Label>
             <Controller
               control={control}
               name="otherDetails.height"
@@ -690,7 +684,7 @@ function SignupScreen() {
           </View>
 
           <View className="mb-4">
-            <Label>Complexion</Label>
+            <Label>{t("shared.createUserFields.otherDetails.color")}</Label>
             <Controller
               control={control}
               name="otherDetails.color"
@@ -701,21 +695,21 @@ function SignupScreen() {
           </View>
 
           <View className="mb-6">
-            <Label>House Type</Label>
+            <Label>{t("shared.createUserFields.otherDetails.houseType")}</Label>
             <Controller
               control={control}
               name="otherDetails.houseType"
               render={({ field: { onChange, value } }) => (
-                <Select options={houseTypeOptions} value={value ?? ""} onValueChange={onChange} placeholder="Select house type" />
+                <Select options={houseTypeOptions} value={value ?? ""} onValueChange={onChange} placeholder={t("common.selectPlaceholder", { label: t("shared.createUserFields.otherDetails.houseType") })} />
               )}
             />
           </View>
 
-          <SectionHeader title="Partner Preferences" />
+          <SectionHeader title={t("shared.createUser.sections.partnerPreferences")} />
 
           <View className="mb-4 flex-row gap-4">
             <View className="flex-1">
-              <Label>Min Age</Label>
+              <Label>{t("shared.createUserFields.partnerPreferences.minAge")}</Label>
               <Controller
                 control={control}
                 name="partnerPreferences.minAge"
@@ -725,7 +719,7 @@ function SignupScreen() {
               />
             </View>
             <View className="flex-1">
-              <Label>Max Age</Label>
+              <Label>{t("shared.createUserFields.partnerPreferences.maxAge")}</Label>
               <Controller
                 control={control}
                 name="partnerPreferences.maxAge"
@@ -737,40 +731,40 @@ function SignupScreen() {
           </View>
 
           <View className="mb-4">
-            <Label>Min Qualification</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.minQualification")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.minQualification"
               render={({ field: { onChange, value } }) => (
-                <Select options={educationOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={educationOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Preferred Sector</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.sector")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.sector"
               render={({ field: { onChange, value } }) => (
-                <Select options={sectorOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={sectorOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Preferred Profession</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.profession")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.profession"
               render={({ field: { onChange, value } }) => (
-                <Select options={professionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={professionOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Min Salary (₹)</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.minSalary")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.minSalary"
@@ -781,51 +775,51 @@ function SignupScreen() {
           </View>
 
           <View className="mb-4">
-            <Label>Preferred Caste</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.caste")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.caste"
               render={({ field: { onChange, value } }) => (
-                <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={casteOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Preferred Sub Caste</Label>
+            <Label>{t("shared.createUser.subCaste")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.subCaste"
               render={({ field: { onChange, onBlur, value } }) => (
-                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder="Any" />
+                <Input value={value ?? ""} onChangeText={onChange} onBlur={onBlur} placeholder={any} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Preferred Religion</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.religion")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.religion"
               render={({ field: { onChange, value } }) => (
-                <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={religionOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Preferred Mother Tongue</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.motherTongue")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.motherTongue"
               render={({ field: { onChange, value } }) => (
-                <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={languageOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View className="mb-4">
-            <Label>Preferred Location</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.location")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.location"
@@ -836,18 +830,18 @@ function SignupScreen() {
           </View>
 
           <View className="mb-4">
-            <Label>Preferred Marital Status</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.maritalStatus")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.maritalStatus"
               render={({ field: { onChange, value } }) => (
-                <Select options={maritalStatusOptions} value={value ?? ""} onValueChange={onChange} placeholder="Any" />
+                <Select options={maritalStatusOptions} value={value ?? ""} onValueChange={onChange} placeholder={any} />
               )}
             />
           </View>
 
           <View className="mb-8">
-            <Label>Expectations</Label>
+            <Label>{t("shared.createUserFields.partnerPreferences.expectation")}</Label>
             <Controller
               control={control}
               name="partnerPreferences.expectation"
@@ -868,19 +862,19 @@ function SignupScreen() {
 
       <Pressable onPress={() => setIsMini((p) => !p)} className="mb-3 self-end">
         <Text className="text-sm text-pink-500">
-          {isMini ? "Show all fields" : "Show required fields only"}
+          {isMini ? t("shared.createUser.showAllFields") : t("shared.createUser.showRequiredOnly")}
         </Text>
       </Pressable>
 
       <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
-        Sign Up
+        {t("shared.createUser.signUp")}
       </Button>
 
       <View className="flex-row justify-center mt-6">
-        <Text className="text-gray-500 text-sm">Already have an account? </Text>
+        <Text className="text-gray-500 text-sm">{t("auth.signup.haveAccount")} </Text>
         <Link href="/(auth)/signin" asChild>
           <Pressable>
-            <Text className="text-pink-500 text-sm font-medium">Sign in</Text>
+            <Text className="text-pink-500 text-sm font-medium">{t("auth.signup.signIn")}</Text>
           </Pressable>
         </Link>
       </View>

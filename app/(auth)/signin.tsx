@@ -10,6 +10,7 @@ import { useLogin } from "@/hooks/use-account"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useTranslations } from "@/lib/i18n"
 
 type FormFields = {
   email: string
@@ -17,6 +18,7 @@ type FormFields = {
 }
 
 function SigninScreen() {
+  const t = useTranslations("auth")
   const [showPass, setShowPass] = useState(false)
   const { isPending, mutate } = useLogin()
 
@@ -31,11 +33,11 @@ function SigninScreen() {
 
   return (
     <ScrollView className="flex-1 px-6 bg-white" contentContainerClassName="py-12">
-      <Text className="text-3xl font-bold text-gray-900 mb-2">Welcome back</Text>
-      <Text className="text-gray-500 mb-10">Sign in to your account</Text>
+      <Text className="text-3xl font-bold text-gray-900 mb-2">{t("signin.welcomeBack")}</Text>
+      <Text className="text-gray-500 mb-10">{t("tagline")}</Text>
 
       <View className="mb-5">
-        <Label required>Email or Mobile Number</Label>
+        <Label required>{t("fields.emailOrMobile")}</Label>
         <Controller
           control={control}
           name="email"
@@ -54,7 +56,7 @@ function SigninScreen() {
       </View>
 
       <View className="mb-8">
-        <Label required>Password</Label>
+        <Label required>{t("fields.password")}</Label>
         <Controller
           control={control}
           name="password"
@@ -80,20 +82,20 @@ function SigninScreen() {
       </View>
 
       <Button loading={isPending} onPress={handleSubmit(onSubmit)} className="mb-4">
-        Sign In
+        {t("actions.signIn")}
       </Button>
 
       <Link href="/(auth)/forgot-pass" asChild>
         <Pressable className="items-center mb-6">
-          <Text className="text-pink-500 text-sm">Forgot password?</Text>
+          <Text className="text-pink-500 text-sm">{t("signin.forgotPassword")}</Text>
         </Pressable>
       </Link>
 
       <View className="flex-row justify-center">
-        <Text className="text-gray-500 text-sm">Don't have an account? </Text>
+        <Text className="text-gray-500 text-sm">{t("signin.noAccount")} </Text>
         <Link href="/(auth)/signup" asChild>
           <Pressable>
-            <Text className="text-pink-500 text-sm font-medium">Sign up</Text>
+            <Text className="text-pink-500 text-sm font-medium">{t("signin.signUp")}</Text>
           </Pressable>
         </Link>
       </View>

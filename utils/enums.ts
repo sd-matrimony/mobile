@@ -7,6 +7,16 @@ export const tokenKeys = {
   refreshToken: "refreshToken",
 } as const;
 
+export const locales = ["en", "ta"] as const;
+export type localeT = (typeof locales)[number];
+export const defaultLocale: localeT = "en";
+export const localeStorageKey = "locale";
+
+export const localeLabels: Record<localeT, string> = {
+  en: "English",
+  ta: "தமிழ்",
+};
+
 export const tokenValidity = {
   accessToken: 60 * 30,       // 30 min (seconds)
   refreshToken: 60 * 60 * 24 * 7, // 7 days (seconds)

@@ -2,6 +2,7 @@ import { Controller, useForm } from "react-hook-form"
 
 import { useStaticsAsOptions } from "@/hooks/use-general"
 import { useUpdateProfile } from "@/hooks/use-user"
+import { useTranslations } from "@/lib/i18n"
 
 import { Select } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
@@ -15,6 +16,7 @@ type Props = {
 }
 
 export function EditOtherModal({ user, id, onClose }: Props) {
+  const t = useTranslations()
   const { isPending, mutate: updateProfile } = useUpdateProfile()
 
   const motherTongueOptions = useStaticsAsOptions("languages")
@@ -38,33 +40,33 @@ export function EditOtherModal({ user, id, onClose }: Props) {
   }
 
   return (
-    <EditSheet title="Edit Other Details" visible onClose={onClose} onSave={save} loading={isPending}>
+    <EditSheet title={t("shared.userProfile.other.editTitle")} visible onClose={onClose} onSave={save} loading={isPending}>
       <Controller control={control} name="motherTongue" render={({ field }) => (
-        <FormField label="Mother Tongue">
-          <Select value={field.value} onValueChange={field.onChange} options={motherTongueOptions} placeholder="Select mother tongue" />
+        <FormField label={t("shared.userProfile.other.fields.motherTongue")}>
+          <Select value={field.value} onValueChange={field.onChange} options={motherTongueOptions} placeholder={t("common.selectPlaceholder", { label: t("shared.userProfile.other.fields.motherTongue") })} />
         </FormField>
       )} />
       <Controller control={control} name="religion" render={({ field }) => (
-        <FormField label="Religion">
-          <Select value={field.value} onValueChange={field.onChange} options={religionOptions} placeholder="Select religion" />
+        <FormField label={t("shared.userProfile.other.fields.religion")}>
+          <Select value={field.value} onValueChange={field.onChange} options={religionOptions} placeholder={t("common.selectPlaceholder", { label: t("shared.userProfile.other.fields.religion") })} />
         </FormField>
       )} />
       <Controller control={control} name="caste" render={({ field }) => (
-        <FormField label="Caste">
-          <Select value={field.value} onValueChange={field.onChange} options={casteOptions} placeholder="Select caste" />
+        <FormField label={t("shared.userProfile.other.fields.caste")}>
+          <Select value={field.value} onValueChange={field.onChange} options={casteOptions} placeholder={t("common.selectPlaceholder", { label: t("shared.userProfile.other.fields.caste") })} />
         </FormField>
       )} />
       <Controller control={control} name="subCaste" render={({ field }) => (
-        <FormField label="Sub Caste"><Input value={field.value} onChangeText={field.onChange} placeholder="Sub caste" /></FormField>
+        <FormField label={t("shared.userProfile.other.subCaste")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.other.subCaste")} /></FormField>
       )} />
       <Controller control={control} name="height" render={({ field }) => (
-        <FormField label="Height"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. 5ft 6in" /></FormField>
+        <FormField label={t("shared.userProfile.other.fields.height")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.other.fields.height")} /></FormField>
       )} />
       <Controller control={control} name="color" render={({ field }) => (
-        <FormField label="Complexion"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. Fair" /></FormField>
+        <FormField label={t("shared.userProfile.other.fields.color")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.other.fields.color")} /></FormField>
       )} />
       <Controller control={control} name="houseType" render={({ field }) => (
-        <FormField label="House Type"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. Own" /></FormField>
+        <FormField label={t("shared.userProfile.other.fields.houseType")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.other.fields.own")} /></FormField>
       )} />
     </EditSheet>
   )

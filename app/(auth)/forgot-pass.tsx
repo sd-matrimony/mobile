@@ -7,10 +7,12 @@ import { useForgotPass } from "@/hooks/use-account"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useTranslations } from "@/lib/i18n"
 
 type FormFields = { email: string }
 
 function ForgotPassScreen() {
+  const t = useTranslations("auth")
   const { isPending, mutate } = useForgotPass()
 
   const { control, handleSubmit, formState: { errors } } = useForm<FormFields>({
@@ -21,13 +23,13 @@ function ForgotPassScreen() {
 
   return (
     <ScrollView className="flex-1 px-6 bg-white" contentContainerClassName="py-12">
-      <Text className="text-3xl font-bold text-gray-900 mb-2">Forgot password?</Text>
+      <Text className="text-3xl font-bold text-gray-900 mb-2">{t("forgotPass.title")}</Text>
       <Text className="text-gray-500 mb-10">
-        Enter your email or mobile number and we'll send you a reset OTP.
+        {t("forgotPass.recoverAccount")}
       </Text>
 
       <View className="mb-8">
-        <Label required>Email or Mobile Number</Label>
+        <Label required>{t("fields.emailOrMobile")}</Label>
         <Controller
           control={control}
           name="email"
@@ -46,7 +48,7 @@ function ForgotPassScreen() {
       </View>
 
       <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
-        Send OTP
+        {t("actions.submit")}
       </Button>
     </ScrollView>
   )

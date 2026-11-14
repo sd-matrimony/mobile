@@ -8,6 +8,7 @@ import { AppHeader } from "@/components/common/app-header"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useTranslations } from "@/lib/i18n"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -21,6 +22,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function UpdatePasswordForm() {
+  const t = useTranslations()
   const [show, setShow] = useState(false)
   const { isPending, mutate } = useUpdatePassword()
 
@@ -38,13 +40,13 @@ function UpdatePasswordForm() {
   return (
     <View>
       <Pressable onPress={() => setShow((p) => !p)}>
-        <Text className="text-pink-500 font-medium text-sm">{show ? "Cancel" : "Change Password"}</Text>
+        <Text className="text-pink-500 font-medium text-sm">{show ? t("common.cancel") : t("user.account.password.change")}</Text>
       </Pressable>
 
       {show && (
         <View className="mt-4 gap-4">
           <View>
-            <Label required>Current Password</Label>
+            <Label required>{t("user.updatePass.currentPasswordLabel")}</Label>
             <Controller
               control={control}
               name="oldPassword"
@@ -55,7 +57,7 @@ function UpdatePasswordForm() {
             />
           </View>
           <View>
-            <Label required>New Password</Label>
+            <Label required>{t("user.updatePass.newPasswordLabel")}</Label>
             <Controller
               control={control}
               name="newPassword"
@@ -66,7 +68,7 @@ function UpdatePasswordForm() {
             />
           </View>
           <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
-            Update Password
+            {t("user.updatePass.submit")}
           </Button>
         </View>
       )}
@@ -75,6 +77,7 @@ function UpdatePasswordForm() {
 }
 
 function UpdateMobileForm() {
+  const t = useTranslations()
   const [show, setShow] = useState(false)
   const { isPending, mutate } = useUpdateMobile()
 
@@ -96,13 +99,13 @@ function UpdateMobileForm() {
   return (
     <View>
       <Pressable onPress={() => setShow((p) => !p)}>
-        <Text className="text-pink-500 font-medium text-sm">{show ? "Cancel" : "Change Mobile"}</Text>
+        <Text className="text-pink-500 font-medium text-sm">{show ? t("common.cancel") : `${t("common.edit")} ${t("user.account.mobile.label")}`}</Text>
       </Pressable>
 
       {show && (
         <View className="mt-4 gap-4">
           <View>
-            <Label required>New Mobile Number</Label>
+            <Label required>{t("user.account.mobile.label")}</Label>
             <Controller
               control={control}
               name="mobile"
@@ -113,7 +116,7 @@ function UpdateMobileForm() {
             />
           </View>
           <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
-            Update Mobile
+            {t("user.confirmUpdate.trigger")}
           </Button>
         </View>
       )}
@@ -122,6 +125,7 @@ function UpdateMobileForm() {
 }
 
 function UpdateEmailForm() {
+  const t = useTranslations()
   const [show, setShow] = useState(false)
   const { isPending, mutate } = useUpdateEmail()
 
@@ -143,13 +147,13 @@ function UpdateEmailForm() {
   return (
     <View>
       <Pressable onPress={() => setShow((p) => !p)}>
-        <Text className="text-pink-500 font-medium text-sm">{show ? "Cancel" : "Change Email"}</Text>
+        <Text className="text-pink-500 font-medium text-sm">{show ? t("common.cancel") : `${t("common.edit")} ${t("user.account.email.label")}`}</Text>
       </Pressable>
 
       {show && (
         <View className="mt-4 gap-4">
           <View>
-            <Label required>New Email</Label>
+            <Label required>{t("user.account.email.label")}</Label>
             <Controller
               control={control}
               name="email"
@@ -160,7 +164,7 @@ function UpdateEmailForm() {
             />
           </View>
           <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
-            Update Email
+            {t("user.confirmUpdate.trigger")}
           </Button>
         </View>
       )}
@@ -169,13 +173,14 @@ function UpdateEmailForm() {
 }
 
 function AccountScreen() {
+  const t = useTranslations()
   const { data: user } = useUserDetailsMini()
   const { isPending: isLoggingOut, mutate: logout } = useLogout()
 
   function confirmLogout() {
-    Alert.alert("Sign out", "Are you sure you want to sign out?", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Sign out", style: "destructive", onPress: () => logout() },
+    Alert.alert(t("shared.navbar.logout"), t("user.confirmUpdate.title"), [
+      { text: t("common.cancel"), style: "cancel" },
+      { text: t("shared.navbar.logout"), style: "destructive", onPress: () => logout() },
     ])
   }
 
@@ -183,30 +188,30 @@ function AccountScreen() {
     <>
       <AppHeader />
       <View className="px-4 pt-3 pb-2 bg-white border-b border-gray-100">
-        <Text className="text-xl font-bold text-gray-900">Account</Text>
+        <Text className="text-xl font-bold text-gray-900">{t("shared.navbar.account")}</Text>
       </View>
 
       <ScrollView className="flex-1 px-4 pt-6 bg-white" contentContainerClassName="pb-12">
-        <Section title="Profile">
+        <Section title={t("user.account.title")}>
           <View>
-            <Text className="text-xs text-gray-400 mb-0.5">Name</Text>
+            <Text className="text-xs text-gray-400 mb-0.5">{t("shared.userProfile.personal.fullName")}</Text>
             <Text className="text-gray-900 font-medium">{user?.fullName ?? "—"}</Text>
           </View>
           <View>
-            <Text className="text-xs text-gray-400 mb-0.5">Email</Text>
+            <Text className="text-xs text-gray-400 mb-0.5">{t("user.account.email.label")}</Text>
             <Text className="text-gray-900">{user?.email ?? "—"}</Text>
           </View>
           <View>
-            <Text className="text-xs text-gray-400 mb-0.5">Mobile</Text>
+            <Text className="text-xs text-gray-400 mb-0.5">{t("user.account.mobile.label")}</Text>
             <Text className="text-gray-900">{user?.contactDetails?.mobile ?? "—"}</Text>
           </View>
           <View>
-            <Text className="text-xs text-gray-400 mb-0.5">Plan</Text>
+            <Text className="text-xs text-gray-400 mb-0.5">{t("user.account.plan.title")}</Text>
             <Text className="text-gray-900 capitalize">{user?.currentPlan?.subscribedTo ?? "—"}</Text>
           </View>
         </Section>
 
-        <Section title="Security">
+        <Section title={t("user.account.password.label")}>
           <UpdatePasswordForm />
           <View className="border-t border-gray-100" />
           <UpdateMobileForm />
@@ -215,7 +220,7 @@ function AccountScreen() {
         </Section>
 
         <Button variant="destructive" icon="log-out-outline" loading={isLoggingOut} onPress={confirmLogout}>
-          Sign Out
+          {t("shared.navbar.logout")}
         </Button>
       </ScrollView>
     </>

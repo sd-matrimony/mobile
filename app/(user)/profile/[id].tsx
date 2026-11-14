@@ -7,7 +7,8 @@ import { Image } from "expo-image"
 import { useUserDetails, useAddLiked, useRemoveLiked, useUnlockProfile, useCurrentPlan, useLikesList } from "@/hooks/use-user"
 import { useUserDetailsMini } from "@/hooks/use-account"
 import { useToast } from "@/hooks/use-toast"
-import { getAge } from "@/utils"
+import { getAge, isPlanActive } from "@/utils"
+import { useTranslations } from "@/lib/i18n"
 
 import { ImageViewer } from "@/components/common/image-viewer"
 import { AppHeader } from "@/components/common/app-header"
@@ -21,14 +22,10 @@ import { TabFamily } from "@/components/user-profile/tab-family"
 
 type TabKey = "personal" | "family" | "horoscope" | "preferences"
 
-const TABS: { key: TabKey; label: string }[] = [
-  { key: "personal", label: "Personal" },
-  { key: "family", label: "Family" },
-  { key: "horoscope", label: "Horoscope" },
-  { key: "preferences", label: "Preferences" },
-]
+const TABS: TabKey[] = ["personal", "family", "horoscope", "preferences"]
 
 function ProfileScreen() {
+  const t = useTranslations()
   const { id } = useLocalSearchParams<{ id: string }>()
   const { data: user, isLoading } = useUserDetails(id)
   const { data: userMini } = useUserDetailsMini()
@@ -56,14 +53,14 @@ function ProfileScreen() {
   if (!user) {
     return (
       <View className="flex-1 items-center justify-center bg-white">
-        <Text className="text-gray-500">Profile not found</Text>
+        <Text className="text-gray-500">{t("user.list.empty")}</Text>
       </View>
     )
   }
 
   const age = user.dob ? getAge(user.dob) : null
   const isOwnProfile = userMini?._id === id
-  const hasPlan = plan && new Date(plan.expiryDate).getTime() > Date.now()
+  const hasPlan = isPlanActive(plan?.expiryDate)
   const isLiked = likedUsers.some((u) => u._id === id)
 
   const allImages = [
@@ -82,11 +79,11 @@ function ProfileScreen() {
       unlockProfile({ _id: id })
     } else {
       Alert.alert(
-        "Unlock Contact Details",
-        "Payment required to view contact information. Proceed to payment?",
+        t("shared.userProfile.unlock.unlockMoreDetails"),
+        t("shared.userProfile.unlock.paymentRequired"),
         [
-          { text: "Cancel", style: "cancel" },
-          { text: "Pay Now", onPress: () => router.push("/(user)/payment" as never) },
+          { text: t("common.cancel"), style: "cancel" },
+          { text: t("shared.userProfile.unlock.payNow"), onPress: () => router.push("/(user)/payment" as never) },
         ]
       )
     }
@@ -117,12 +114,12 @@ function ProfileScreen() {
 
             <Text className="text-xl font-bold text-gray-900 mt-3">{user.fullName}</Text>
             <Text className="text-gray-400 text-sm mt-0.5">
-              {[age ? `${age} yrs` : null, user.gender, user.maritalStatus].filter(Boolean).join(" · ")}
+              {[age ? `${age} ${t("user.userCard.years")}` : null, user.gender, user.maritalStatus].filter(Boolean).join(" · ")}
             </Text>
             {user.isVerified && (
               <View className="flex-row items-center gap-1 mt-1">
                 <Ionicons name="shield-checkmark" size={13} color="#22c55e" />
-                <Text className="text-xs text-green-600">Verified</Text>
+                <Text className="text-xs text-green-600">{t("user.userCard.verifiedUser")}</Text>
               </View>
             )}
           </View>
@@ -137,13 +134,13 @@ function ProfileScreen() {
                 onPress={() => {
                   if (!user._id) return
                   if (isLiked) {
-                    removeLiked({ userId: user._id }, { onSuccess: () => showToast("Removed from liked list") })
+                    removeLiked({ userId: user._id }, { onSuccess: () => showToast(t("user.toasts.removedFromLiked")) })
                   } else {
-                    addLiked({ userId: user._id }, { onSuccess: () => showToast("Added to liked list") })
+                    addLiked({ userId: user._id }, { onSuccess: () => showToast(t("user.toasts.addedToLiked")) })
                   }
                 }}
               >
-                {isLiked ? "Liked" : "Like"}
+                {isLiked ? t("user.userCard.liked") : t("user.userCard.addToLike")}
               </Button>
 
               <Button
@@ -153,7 +150,7 @@ function ProfileScreen() {
                 loading={isUnlocking}
                 onPress={handleUnlock}
               >
-                Unlock
+                {t("shared.userProfile.unlock.unlockToView")}
               </Button>
             </View>
           )}
@@ -161,7 +158,7 @@ function ProfileScreen() {
 
         {allImages.length > 1 && (
           <View className="bg-white mb-3 px-4 py-4">
-            <Text className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Gallery</Text>
+            <Text className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">{t("shared.userProfile.sidebar.photoGallery")}</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View className="flex-row gap-2">
                 {allImages.map((img, i) => (
@@ -175,10 +172,10 @@ function ProfileScreen() {
         )}
 
         <View className="flex-row bg-white mb-3 border-b border-gray-100">
-          {TABS.map(({ key, label }) => (
+          {TABS.map((key) => (
             <Pressable key={key} onPress={() => setTab(key)} className="flex-1 items-center py-3">
               <Text className={tab === key ? "text-sm font-semibold text-pink-500" : "text-sm text-gray-400"}>
-                {label}
+                {t(`shared.userProfile.tabs.${key}`)}
               </Text>
               {tab === key && <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-pink-500" />}
             </Pressable>

@@ -4,6 +4,7 @@ import { Modal, Platform, Pressable, Text, View } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 
 import { cn } from "@/lib/utils"
+import { useTranslations } from "@/lib/i18n"
 
 type PickerProps = {
   value: string
@@ -46,6 +47,7 @@ function parseTimeValue(value: string) {
 }
 
 export function DatePicker({ value, onChange, error }: DatePickerProps) {
+  const t = useTranslations()
   const [show, setShow] = useState(false)
   const date = value ? new Date(value) : new Date(new Date().setFullYear(new Date().getFullYear() - 18))
 
@@ -68,7 +70,7 @@ export function DatePicker({ value, onChange, error }: DatePickerProps) {
         )}
       >
         <Text className={cn("text-sm", value ? "text-gray-900" : "text-gray-400")}>
-          {value ? new Date(value).toLocaleDateString() : "Select date"}
+          {value ? new Date(value).toLocaleDateString() : t("common.selectPlaceholder", { label: t("shared.createUserFields.dob") })}
         </Text>
         <Ionicons name="calendar-outline" size={16} color="#9ca3af" />
       </Pressable>
@@ -91,10 +93,10 @@ export function DatePicker({ value, onChange, error }: DatePickerProps) {
           <View style={{ backgroundColor: "#ffffff", boxShadow: "0 -4px 16px rgba(0,0,0,0.1)" }}>
             <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
               <Pressable onPress={() => setShow(false)}>
-                <Text className="text-gray-500 text-sm">Cancel</Text>
+                <Text className="text-gray-500 text-sm">{t("common.cancel")}</Text>
               </Pressable>
               <Pressable onPress={() => setShow(false)}>
-                <Text className="text-pink-500 font-medium text-sm">Done</Text>
+                <Text className="text-pink-500 font-medium text-sm">{t("common.confirm")}</Text>
               </Pressable>
             </View>
             <DateTimePicker
@@ -112,6 +114,7 @@ export function DatePicker({ value, onChange, error }: DatePickerProps) {
 }
 
 export function TimePicker({ value, onChange, error }: PickerProps) {
+  const t = useTranslations()
   const [show, setShow] = useState(false)
 
   const date = value ? parseTimeValue(value) : new Date()
@@ -135,7 +138,7 @@ export function TimePicker({ value, onChange, error }: PickerProps) {
         )}
       >
         <Text className={cn("text-sm", value ? "text-gray-900" : "text-gray-400")}>
-          {value || "Select time"}
+          {value || t("common.selectPlaceholder", { label: t("shared.createUserFields.vedicHoroscope.timeOfBirth") })}
         </Text>
         <Ionicons name="time-outline" size={16} color="#9ca3af" />
       </Pressable>
@@ -158,10 +161,10 @@ export function TimePicker({ value, onChange, error }: PickerProps) {
           <View style={{ backgroundColor: "#ffffff", boxShadow: "0 -4px 16px rgba(0,0,0,0.1)" }}>
             <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
               <Pressable onPress={() => setShow(false)}>
-                <Text className="text-gray-500 text-sm">Cancel</Text>
+                <Text className="text-gray-500 text-sm">{t("common.cancel")}</Text>
               </Pressable>
               <Pressable onPress={() => setShow(false)}>
-                <Text className="text-pink-500 font-medium text-sm">Done</Text>
+                <Text className="text-pink-500 font-medium text-sm">{t("common.confirm")}</Text>
               </Pressable>
             </View>
             <DateTimePicker

@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons"
 
 import { cn } from "@/lib/utils"
+import { useTranslations } from "@/lib/i18n"
 
 export type SelectOption = {
   label: string
@@ -24,11 +25,12 @@ export function Select({
   options,
   value,
   onValueChange,
-  placeholder = "Select an option",
+  placeholder,
   error,
   disabled = false,
   className,
 }: SelectProps) {
+  const t = useTranslations("common")
   const [open, setOpen] = useState(false)
   const selected = options.find((o) => o.value === value)
 
@@ -52,7 +54,7 @@ export function Select({
           className={cn("text-sm flex-1", selected ? "text-gray-900" : "text-gray-400")}
           numberOfLines={1}
         >
-          {selected ? selected.label : placeholder}
+          {selected ? selected.label : placeholder ?? t("selectPlaceholder", { label: "" })}
         </Text>
         <Ionicons name="chevron-down" size={16} color="#9ca3af" />
       </Pressable>
@@ -63,9 +65,9 @@ export function Select({
         <Pressable style={{ flex: 1 }} onPress={() => setOpen(false)} />
         <SafeAreaView style={{ backgroundColor: "#ffffff", borderTopLeftRadius: 16, borderTopRightRadius: 16, boxShadow: "0 -4px 16px rgba(0,0,0,0.1)" }}>
           <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
-            <Text className="text-base font-semibold text-gray-900">Select</Text>
+            <Text className="text-base font-semibold text-gray-900">{t("selectPlaceholder", { label: "" })}</Text>
             <Pressable onPress={() => setOpen(false)}>
-              <Text className="text-pink-500 font-medium">Done</Text>
+              <Text className="text-pink-500 font-medium">{t("confirm")}</Text>
             </Pressable>
           </View>
 

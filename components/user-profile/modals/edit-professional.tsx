@@ -2,6 +2,7 @@ import { Controller, useForm } from "react-hook-form"
 
 import { useStaticsAsOptions } from "@/hooks/use-general"
 import { useUpdateProfile } from "@/hooks/use-user"
+import { useTranslations } from "@/lib/i18n"
 
 import { Select } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
@@ -15,6 +16,7 @@ type Props = {
 }
 
 export function EditProfessionalModal({ user, id, onClose }: Props) {
+  const t = useTranslations()
   const { isPending, mutate: updateProfile } = useUpdateProfile()
 
   const qualificationOptions = useStaticsAsOptions("educationLevels")
@@ -41,29 +43,29 @@ export function EditProfessionalModal({ user, id, onClose }: Props) {
   }
 
   return (
-    <EditSheet title="Edit Professional Details" visible onClose={onClose} onSave={save} loading={isPending}>
+    <EditSheet title={t("shared.userProfile.professional.editTitle")} visible onClose={onClose} onSave={save} loading={isPending}>
       <Controller control={control} name="highestQualification" render={({ field }) => (
-        <FormField label="Highest Qualification">
-          <Select value={field.value} onValueChange={field.onChange} options={qualificationOptions} placeholder="Select qualification" />
+        <FormField label={t("shared.userProfile.professional.highestQualification")}>
+          <Select value={field.value} onValueChange={field.onChange} options={qualificationOptions} placeholder={t("common.selectPlaceholder", { label: t("shared.userProfile.professional.highestQualification") })} />
         </FormField>
       )} />
       <Controller control={control} name="sector" render={({ field }) => (
-        <FormField label="Sector">
-          <Select value={field.value} onValueChange={field.onChange} options={sectorOptions} placeholder="Select sector" />
+        <FormField label={t("shared.userProfile.professional.sector")}>
+          <Select value={field.value} onValueChange={field.onChange} options={sectorOptions} placeholder={t("common.selectPlaceholder", { label: t("shared.userProfile.professional.sector") })} />
         </FormField>
       )} />
       <Controller control={control} name="profession" render={({ field }) => (
-        <FormField label="Profession">
-          <Select value={field.value} onValueChange={field.onChange} options={professionOptions} placeholder="Select profession" />
+        <FormField label={t("shared.userProfile.professional.profession")}>
+          <Select value={field.value} onValueChange={field.onChange} options={professionOptions} placeholder={t("common.selectPlaceholder", { label: t("shared.userProfile.professional.profession") })} />
         </FormField>
       )} />
       <Controller control={control} name="companyName" render={({ field }) => (
-        <FormField label="Company Name"><Input value={field.value} onChangeText={field.onChange} placeholder="Company name" /></FormField>
+        <FormField label={t("shared.userProfile.professional.companyName")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.professional.companyName")} /></FormField>
       )} />
       <Controller control={control} name="companyLocation" render={({ field }) => (
-        <FormField label="Company Location"><Input value={field.value} onChangeText={field.onChange} placeholder="Company location" /></FormField>
+        <FormField label={t("shared.userProfile.professional.companyLocation")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.professional.companyLocation")} /></FormField>
       )} />
-      <FormField label="Salary (₹)">
+      <FormField label={t("shared.userProfile.professional.monthlySalary")}>
         <Input value={watch("salary")} editable={false} style={{ backgroundColor: "#f9fafb" }} />
       </FormField>
     </EditSheet>

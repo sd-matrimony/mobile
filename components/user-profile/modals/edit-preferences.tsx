@@ -4,13 +4,13 @@ import { View } from "react-native"
 import { maritalStatusOptions } from "@/utils/enums"
 import { useStaticsAsOptions } from "@/hooks/use-general"
 import { useUpdateProfile } from "@/hooks/use-user"
+import { useTranslations } from "@/lib/i18n"
 
 import { Select } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
 
 import { EditSheet, FormField } from "../shared"
 
-const ANY_OPT = { label: "Any", value: "" }
 
 type Props = {
   user: Partial<userT>
@@ -19,6 +19,8 @@ type Props = {
 }
 
 export function EditPreferencesModal({ user, id, onClose }: Props) {
+  const t = useTranslations()
+  const ANY_OPT = { label: t("shared.userProfile.partner.fields.any"), value: "" }
   const { isPending, mutate: updateProfile } = useUpdateProfile()
 
   const professionOptions = useStaticsAsOptions("professions")
@@ -69,65 +71,65 @@ export function EditPreferencesModal({ user, id, onClose }: Props) {
   }
 
   return (
-    <EditSheet title="Edit Partner Preferences" visible onClose={onClose} onSave={save} loading={isPending}>
+    <EditSheet title={t("shared.userProfile.partner.editTitle")} visible onClose={onClose} onSave={save} loading={isPending}>
       <View className="flex-row gap-3">
         <View className="flex-1">
           <Controller control={control} name="minAge" render={({ field }) => (
-            <FormField label="Min Age"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. 22" keyboardType="numeric" /></FormField>
+            <FormField label={t("shared.userProfile.partner.fields.minAge")}><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. 22" keyboardType="numeric" /></FormField>
           )} />
         </View>
         <View className="flex-1">
           <Controller control={control} name="maxAge" render={({ field }) => (
-            <FormField label="Max Age"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. 30" keyboardType="numeric" /></FormField>
+            <FormField label={t("shared.userProfile.partner.fields.maxAge")}><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. 30" keyboardType="numeric" /></FormField>
           )} />
         </View>
       </View>
 
       <Controller control={control} name="religion" render={({ field }) => (
-        <FormField label="Religion">
-          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...religionOptions]} placeholder="Any" />
+        <FormField label={t("shared.userProfile.partner.religion")}>
+          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...religionOptions]} placeholder={t("shared.userProfile.partner.fields.any")} />
         </FormField>
       )} />
       <Controller control={control} name="caste" render={({ field }) => (
-        <FormField label="Caste">
-          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...casteOptions]} placeholder="Any" />
+        <FormField label={t("shared.userProfile.partner.caste")}>
+          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...casteOptions]} placeholder={t("shared.userProfile.partner.fields.any")} />
         </FormField>
       )} />
       <Controller control={control} name="subCaste" render={({ field }) => (
-        <FormField label="Sub Caste"><Input value={field.value} onChangeText={field.onChange} placeholder="Any" /></FormField>
+        <FormField label={t("shared.userProfile.partner.subCaste")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.partner.fields.any")} /></FormField>
       )} />
       <Controller control={control} name="motherTongue" render={({ field }) => (
-        <FormField label="Mother Tongue">
-          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...motherTongueOptions]} placeholder="Any" />
+        <FormField label={t("shared.userProfile.partner.motherTongue")}>
+          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...motherTongueOptions]} placeholder={t("shared.userProfile.partner.fields.any")} />
         </FormField>
       )} />
       <Controller control={control} name="maritalStatus" render={({ field }) => (
-        <FormField label="Marital Status">
-          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...maritalStatusOptions.map((m) => ({ label: m, value: m }))]} placeholder="Any" />
+        <FormField label={t("shared.userProfile.partner.maritalStatus")}>
+          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...maritalStatusOptions.map((m) => ({ label: m, value: m }))]} placeholder={t("shared.userProfile.partner.fields.any")} />
         </FormField>
       )} />
       <Controller control={control} name="minQualification" render={({ field }) => (
-        <FormField label="Min Qualification">
-          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...qualificationOptions]} placeholder="Any" />
+        <FormField label={t("shared.userProfile.partner.minQualification")}>
+          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...qualificationOptions]} placeholder={t("shared.userProfile.partner.fields.any")} />
         </FormField>
       )} />
       <Controller control={control} name="profession" render={({ field }) => (
-        <FormField label="Profession">
-          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...professionOptions]} placeholder="Any" />
+        <FormField label={t("shared.userProfile.partner.profession")}>
+          <Select value={field.value} onValueChange={field.onChange} options={[ANY_OPT, ...professionOptions]} placeholder={t("shared.userProfile.partner.fields.any")} />
         </FormField>
       )} />
       <Controller control={control} name="minSalary" render={({ field }) => (
-        <FormField label="Min Salary (₹)"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. 30000" keyboardType="numeric" /></FormField>
+        <FormField label={t("shared.userProfile.partner.fields.expectedSalary")}><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. 30000" keyboardType="numeric" /></FormField>
       )} />
       <Controller control={control} name="location" render={({ field }) => (
-        <FormField label="Preferred Location"><Input value={field.value} onChangeText={field.onChange} placeholder="City or state" /></FormField>
+        <FormField label={t("shared.userProfile.partner.location")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.partner.location")} /></FormField>
       )} />
       <Controller control={control} name="expectation" render={({ field }) => (
-        <FormField label="Expectations">
+        <FormField label={t("shared.userProfile.partner.expectations")}>
           <Input
             value={field.value}
             onChangeText={field.onChange}
-            placeholder="Describe your expectations..."
+            placeholder={t("shared.userProfile.partner.expectations")}
             multiline
             scrollEnabled
             style={{ maxHeight: 66, textAlignVertical: "top", paddingVertical: 8 }}

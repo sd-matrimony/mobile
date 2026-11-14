@@ -69,3 +69,7 @@ export function filterObj<T>(obj: T): T {
 
   return obj;
 }
+
+export function isPlanActive(expiryDate?: string): boolean {
+  return !!expiryDate && new Date(expiryDate).getTime() > Date.now();
+}

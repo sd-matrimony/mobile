@@ -9,6 +9,7 @@ import { useResetPass } from "@/hooks/use-account"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useTranslations } from "@/lib/i18n"
 
 type FormFields = {
   email: string
@@ -17,6 +18,7 @@ type FormFields = {
 }
 
 function ResetPassScreen() {
+  const t = useTranslations("auth")
   const [showPass, setShowPass] = useState(false)
   const { isPending, mutate } = useResetPass()
 
@@ -32,11 +34,11 @@ function ResetPassScreen() {
 
   return (
     <ScrollView className="flex-1 px-6 bg-white" contentContainerClassName="py-12">
-      <Text className="text-3xl font-bold text-gray-900 mb-2">Reset password</Text>
-      <Text className="text-gray-500 mb-10">Enter the OTP sent to your email or mobile.</Text>
+      <Text className="text-3xl font-bold text-gray-900 mb-2">{t("resetPass.title")}</Text>
+      <Text className="text-gray-500 mb-10">{t("resetPass.recoverAccount")}</Text>
 
       <View className="mb-5">
-        <Label required>Email or Mobile Number</Label>
+        <Label required>{t("fields.emailOrMobile")}</Label>
         <Controller
           control={control}
           name="email"
@@ -55,7 +57,7 @@ function ResetPassScreen() {
       </View>
 
       <View className="mb-5">
-        <Label required>New Password</Label>
+        <Label required>{t("fields.newPassword")}</Label>
         <Controller
           control={control}
           name="password"
@@ -78,7 +80,7 @@ function ResetPassScreen() {
       </View>
 
       <View className="mb-8">
-        <Label required>OTP</Label>
+        <Label required>{t("fields.otp")}</Label>
         <Controller
           control={control}
           name="otp"
@@ -96,7 +98,7 @@ function ResetPassScreen() {
       </View>
 
       <Button loading={isPending} onPress={handleSubmit(onSubmit)}>
-        Confirm
+        {t("actions.confirm")}
       </Button>
     </ScrollView>
   )

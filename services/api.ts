@@ -3,6 +3,7 @@ import { router } from "expo-router";
 
 import { baseUrl, endPoints } from "./endpoints";
 import { getToken, getRefreshToken, setToken, setRefreshToken, removeTokens } from "@/utils/storage";
+import { getLocale } from "@/lib/i18n";
 
 type SendApiReqParams = AxiosRequestConfig & {
   isAuthenticated?: boolean;
@@ -52,6 +53,11 @@ async function refreshAccessToken(): Promise<string> {
 function attachRequestInterceptor(instance: AxiosInstance, isAuthenticated: boolean): void {
   instance.interceptors.request.use(
     async (config: any) => {
+      config.headers = {
+        ...config.headers,
+        "x-locale": getLocale(),
+      };
+
       if (isAuthenticated) {
         let token = getToken();
         if (!token) {

@@ -42,7 +42,7 @@ export function isExists(email: string) {
 }
 
 export function forgotPass(data: unknown) {
-  return sendApiReq({
+  return sendApiReq<{ message?: string }>({
     isAuthenticated: false,
     method: "POST",
     url: endPoints.forgotPass,

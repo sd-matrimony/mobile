@@ -2,14 +2,16 @@ import { Dimensions, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollVie
 import { Ionicons } from "@expo/vector-icons"
 
 import { Button } from "@/components/ui/button"
+import { useTranslations } from "@/lib/i18n"
 
 const SCROLL_MAX_HEIGHT = Dimensions.get("window").height * 0.85 - 130
 
 export function InfoRow({ label, value }: { label: string; value?: string | number | boolean | null }) {
+  const t = useTranslations("common")
   const isEmpty = value === undefined || value === null || value === ""
   const display = isEmpty
     ? "—"
-    : typeof value === "boolean" ? (value ? "Yes" : "No") : String(value)
+    : typeof value === "boolean" ? (value ? t("yes") : t("no")) : String(value)
   return (
     <View className="flex-row justify-between py-2.5 border-b border-gray-50">
       <Text className="text-gray-400 text-sm flex-1">{label}</Text>
@@ -31,6 +33,7 @@ type SectionProps = {
 }
 
 export function Section({ title, children, canEdit, onEdit }: SectionProps) {
+  const t = useTranslations("common")
   return (
     <View className="mb-5">
       <View className="flex-row items-center justify-between mb-2">
@@ -38,7 +41,7 @@ export function Section({ title, children, canEdit, onEdit }: SectionProps) {
         {canEdit && onEdit && (
           <Pressable onPress={onEdit} className="flex-row items-center gap-1 py-1 px-2 rounded-lg bg-gray-50">
             <Ionicons name="pencil-outline" size={12} color="#6b7280" />
-            <Text className="text-xs text-gray-500">Edit</Text>
+            <Text className="text-xs text-gray-500">{t("edit")}</Text>
           </Pressable>
         )}
       </View>
@@ -57,6 +60,7 @@ type EditSheetProps = {
 }
 
 export function EditSheet({ title, visible, onClose, children, onSave, loading }: EditSheetProps) {
+  const t = useTranslations("common")
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={{ flex: 1 }}>
@@ -78,8 +82,8 @@ export function EditSheet({ title, visible, onClose, children, onSave, loading }
               {children}
             </ScrollView>
             <View className="flex-row gap-3 px-4 py-3 border-t border-gray-100">
-              <Button variant="outline" onPress={onClose} className="flex-1">Cancel</Button>
-              <Button onPress={onSave} loading={loading} className="flex-1">Save</Button>
+              <Button variant="outline" onPress={onClose} className="flex-1">{t("cancel")}</Button>
+              <Button onPress={onSave} loading={loading} className="flex-1">{t("save")}</Button>
             </View>
           </View>
         </KeyboardAvoidingView>
@@ -103,6 +107,7 @@ type BoolToggleProps = {
 }
 
 export function BoolToggle({ value, onChange }: BoolToggleProps) {
+  const t = useTranslations("common")
   return (
     <View className="flex-row gap-2">
       {[true, false].map((opt) => {
@@ -122,7 +127,7 @@ export function BoolToggle({ value, onChange }: BoolToggleProps) {
             }}
           >
             <Text style={{ fontSize: 13, fontWeight: isSelected ? "600" : "400", color: isSelected ? "#ec4899" : "#6b7280" }}>
-              {opt ? "Yes" : "No"}
+              {opt ? t("yes") : t("no")}
             </Text>
           </Pressable>
         )

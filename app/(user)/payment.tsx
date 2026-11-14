@@ -7,6 +7,7 @@ import * as WebBrowser from "expo-web-browser"
 import { useCreateOrder, useVerifyPayment } from "@/hooks/use-payment"
 import { Button } from "@/components/ui/button"
 import { Select } from "@/components/ui/select"
+import { useTranslations } from "@/lib/i18n"
 
 const planPrices: Record<subscribedToT, number> = {
   basic: 1_500,
@@ -48,22 +49,17 @@ const assistedPrices: Record<number, number> = {
 
 type PlanInfo = {
   name: string
-  duration: string
   iconName: React.ComponentProps<typeof Ionicons>["name"]
   color: string
 }
 
 const planDetails: Record<subscribedToT, PlanInfo> = {
-  basic: { name: "Basic", duration: "3 months", iconName: "star-outline", color: "#6b7280" },
-  gold: { name: "Gold", duration: "6 months", iconName: "star", color: "#f59e0b" },
-  diamond: { name: "Diamond", duration: "9 months", iconName: "diamond-outline", color: "#3b82f6" },
-  platinum: { name: "Platinum", duration: "1 year", iconName: "trophy-outline", color: "#8b5cf6" },
+  basic: { name: "Basic", iconName: "star-outline", color: "#6b7280" },
+  gold: { name: "Gold", iconName: "star", color: "#f59e0b" },
+  diamond: { name: "Diamond", iconName: "diamond-outline", color: "#3b82f6" },
+  platinum: { name: "Platinum", iconName: "trophy-outline", color: "#8b5cf6" },
 }
 
-const extraProfileOptions = Object.entries(extraProfiles).map(([key, price]) => ({
-  label: `${Number(key) === 999 ? "Unlimited" : `+${key}`} profiles  (+₹${price.toLocaleString()})`,
-  value: key,
-}))
 
 function SummaryRow({ label, sub, value }: { label: string; sub?: string; value: string }) {
   return (
@@ -78,6 +74,13 @@ function SummaryRow({ label, sub, value }: { label: string; sub?: string; value:
 }
 
 function PaymentScreen() {
+  const t = useTranslations("user")
+  const months = (count: number) => t("plan.monthsCount", { count })
+  const profilesLabel = (count: number) => count === 999 ? t("plan.profilesCountUnlimited") : t("plan.profilesCountLine", { count })
+  const extraProfileOptions = Object.entries(extraProfiles).map(([key, price]) => ({
+    label: `${Number(key) === 999 ? t("payment.unlimited") : `+${key}`} ${t("payment.profilesSuffix")}  (+₹${price.toLocaleString()})`,
+    value: key,
+  }))
   const [subscribedTo, setSubscribedTo] = useState<subscribedToT>("basic")
   const [addAdditionalProfiles, setAddAdditionalProfiles] = useState(false)
   const [additionalProfilesCount, setAdditionalProfilesCount] = useState(10)
@@ -128,7 +131,7 @@ function PaymentScreen() {
   const assistedMonthOptions = Object.entries(assistedPrices)
     .filter(([month]) => +month <= planValidityMonths[subscribedTo])
     .map(([month, price]) => ({
-      label: `${month} month${+month > 1 ? "s" : ""}  (+₹${price.toLocaleString()})`,
+      label: `${months(+month)}  (+₹${price.toLocaleString()})`,
       value: month,
     }))
 
@@ -138,11 +141,11 @@ function PaymentScreen() {
         <Pressable onPress={() => router.back()} className="mr-3 p-1">
           <Ionicons name="arrow-back" size={22} color="#ec4899" />
         </Pressable>
-        <Text className="text-lg font-semibold text-gray-900">Choose a Plan</Text>
+        <Text className="text-lg font-semibold text-gray-900">{t("payment.heroTitle")}</Text>
       </View>
 
       <ScrollView className="flex-1" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-        <Text className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Select Plan</Text>
+        <Text className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">{t("payment.selectPlan")}</Text>
 
         <View className="gap-3 mb-5">
           {(Object.entries(planDetails) as [subscribedToT, PlanInfo][]).map(([key, plan]) => {
@@ -166,7 +169,7 @@ function PaymentScreen() {
                     </View>
                     <View>
                       <Text className="font-semibold text-gray-900 text-base">{plan.name}</Text>
-                      <Text className="text-xs text-gray-400">{plan.duration} · {profilesCount[key]} profiles</Text>
+                      <Text className="text-xs text-gray-400">{months(planValidityMonths[key])} · {profilesLabel(profilesCount[key])}</Text>
                     </View>
                   </View>
                   <View className="items-end">
@@ -185,8 +188,8 @@ function PaymentScreen() {
             className="flex-row items-center justify-between mb-1"
           >
             <View className="flex-1 mr-4">
-              <Text className="text-sm font-medium text-gray-800">Additional Unlock Profiles</Text>
-              <Text className="text-xs text-gray-400 mt-0.5">Get full access to more profiles</Text>
+              <Text className="text-sm font-medium text-gray-800">{t("payment.additionalUnlockProfiles")}</Text>
+              <Text className="text-xs text-gray-400 mt-0.5">{t("payment.fullAccessNote")}</Text>
             </View>
             <View
               style={{
@@ -207,7 +210,7 @@ function PaymentScreen() {
                 value={String(additionalProfilesCount)}
                 onValueChange={(v) => setAdditionalProfilesCount(Number(v))}
                 options={extraProfileOptions}
-                placeholder="Select profiles"
+                placeholder={t("payment.additionalUnlockProfiles")}
               />
             </View>
           )}
@@ -219,8 +222,8 @@ function PaymentScreen() {
             className="flex-row items-center justify-between mb-1"
           >
             <View className="flex-1 mr-4">
-              <Text className="text-sm font-medium text-gray-800">Assisted Services</Text>
-              <Text className="text-xs text-gray-400 mt-0.5">Personalized help from our relationship experts</Text>
+              <Text className="text-sm font-medium text-gray-800">{t("payment.assistedServices")}</Text>
+              <Text className="text-xs text-gray-400 mt-0.5">{t("payment.assistedNote")}</Text>
             </View>
             <View
               style={{
@@ -241,45 +244,45 @@ function PaymentScreen() {
                 value={String(assistedMonths)}
                 onValueChange={(v) => setAssistedMonths(Number(v))}
                 options={assistedMonthOptions}
-                placeholder="Select months"
+                placeholder={t("payment.assistedServices")}
               />
             </View>
           )}
         </View>
 
         <View className="bg-white rounded-xl border border-gray-100 p-4 mb-5">
-          <Text className="text-sm font-semibold text-gray-900 mb-3">Order Summary</Text>
+          <Text className="text-sm font-semibold text-gray-900 mb-3">{t("payment.orderSummary")}</Text>
 
           <SummaryRow
-            label={`${planDetails[subscribedTo].name} Plan`}
-            sub={`${planDetails[subscribedTo].duration} · ${profilesCount[subscribedTo]} profiles`}
+            label={t("plan.nameSuffix", { name: planDetails[subscribedTo].name })}
+            sub={`${months(planValidityMonths[subscribedTo])} · ${profilesLabel(profilesCount[subscribedTo])}`}
             value={`₹${planPrices[subscribedTo].toLocaleString()}`}
           />
 
           {addAdditionalProfiles && (
             <SummaryRow
-              label="Additional Profiles"
-              sub={additionalProfilesCount === 999 ? "Unlimited" : `+${additionalProfilesCount}`}
+              label={t("payment.additionalProfiles")}
+              sub={additionalProfilesCount === 999 ? t("payment.unlimited") : `+${additionalProfilesCount}`}
               value={`+₹${extraProfiles[additionalProfilesCount].toLocaleString()}`}
             />
           )}
 
           {isAssisted && (
             <SummaryRow
-              label="Assisted Services"
-              sub={`${assistedMonths} month${assistedMonths > 1 ? "s" : ""}`}
+              label={t("payment.assistedServices")}
+              sub={months(assistedMonths)}
               value={`+₹${assistedPrices[assistedMonths].toLocaleString()}`}
             />
           )}
 
           <View className="border-t border-gray-100 mt-2 pt-3 flex-row justify-between items-center">
-            <Text className="text-base font-bold text-gray-900">Total</Text>
+            <Text className="text-base font-bold text-gray-900">{t("payment.totalAmount")}</Text>
             <Text className="text-xl font-bold text-pink-500">₹{finalAmount.toLocaleString()}</Text>
           </View>
 
           <View className="mt-3 gap-1">
-            <Text className="text-xs text-gray-400">• Profiles to unlock: {noOfProfilesCanView === 999 ? "Unlimited" : noOfProfilesCanView}</Text>
-            <Text className="text-xs text-gray-400">• Assisted: {isAssisted ? `${assistedMonths} month${assistedMonths > 1 ? "s" : ""}` : "Not opted"}</Text>
+            <Text className="text-xs text-gray-400">• {t("payment.additionalUnlockProfilesLine", { value: noOfProfilesCanView === 999 ? t("payment.unlimited") : noOfProfilesCanView })}</Text>
+            <Text className="text-xs text-gray-400">• {t("payment.assistedServicesLine", { value: isAssisted ? months(assistedMonths) : t("payment.notOpted") })}</Text>
           </View>
         </View>
 
@@ -289,7 +292,7 @@ function PaymentScreen() {
           icon="shield-checkmark-outline"
           className="w-full"
         >
-          {`Pay ₹${finalAmount.toLocaleString()}`}
+          {t("payment.proceedToPayment", { amount: finalAmount.toLocaleString() })}
         </Button>
 
         <Text className="text-xs text-gray-400 text-center mt-3">

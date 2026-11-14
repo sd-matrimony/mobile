@@ -1,6 +1,7 @@
 import { Controller, useForm } from "react-hook-form"
 
 import { useUpdateProfile } from "@/hooks/use-user"
+import { useTranslations } from "@/lib/i18n"
 
 import { Input } from "@/components/ui/input"
 
@@ -13,11 +14,13 @@ type Props = {
 }
 
 export function EditContactModal({ user, id, onClose }: Props) {
+  const t = useTranslations("shared.userProfile.contact")
   const { isPending, mutate: updateProfile } = useUpdateProfile()
 
   const { control, getValues } = useForm({
     defaultValues: {
       address: user.contactDetails?.address ?? "",
+      place: user.contactDetails?.place ?? "",
     },
   })
 
@@ -26,17 +29,22 @@ export function EditContactModal({ user, id, onClose }: Props) {
   }
 
   return (
-    <EditSheet title="Edit Contact Details" visible onClose={onClose} onSave={save} loading={isPending}>
+    <EditSheet title={t("editTitle")} visible onClose={onClose} onSave={save} loading={isPending}>
       <Controller control={control} name="address" render={({ field }) => (
-        <FormField label="Address">
+        <FormField label={t("fields.address")}>
           <Input
             value={field.value}
             onChangeText={field.onChange}
-            placeholder="Your address"
+            placeholder={t("fields.address")}
             multiline
             scrollEnabled
             style={{ maxHeight: 66, textAlignVertical: "top", paddingVertical: 8 }}
           />
+        </FormField>
+      )} />
+      <Controller control={control} name="place" render={({ field }) => (
+        <FormField label={t("fields.place")}>
+          <Input value={field.value} onChangeText={field.onChange} placeholder={t("fields.placeholderPlace")} />
         </FormField>
       )} />
     </EditSheet>

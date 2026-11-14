@@ -8,16 +8,18 @@ import {
   updatePassword, userDetailsMini, isExists,
 } from "@/actions";
 import { setToken, setRefreshToken, removeTokens } from "@/utils/storage";
+import { useTranslations } from "@/lib/i18n";
 
 export function useSignup() {
+  const t = useTranslations("auth.toasts");
   return useMutation({
     mutationFn: signup,
     onSuccess() {
-      Alert.alert("Success", "Account created successfully");
+      Alert.alert(t("accountCreated"));
       router.replace("/(auth)/signin");
     },
     onError(error: Error) {
-      Alert.alert("Signup failed", error?.message);
+      Alert.alert(t("signupFailed"), error?.message);
     },
   });
 }
@@ -29,6 +31,7 @@ export function useRegisterImage() {
 }
 
 export function useLogin() {
+  const t = useTranslations("auth.toasts");
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -41,7 +44,7 @@ export function useLogin() {
       router.replace("/(user)");
     },
     onError(error: Error) {
-      Alert.alert("Login failed", error?.message);
+      Alert.alert(t("loginFailed"), error?.message);
     },
   });
 }
@@ -71,81 +74,87 @@ export function useIsExists() {
 }
 
 export function useForgotPass() {
+  const t = useTranslations("auth.toasts");
   return useMutation({
     mutationFn: forgotPass,
-    onSuccess() {
-      Alert.alert("Check your email", "A password reset OTP has been sent.");
+    onSuccess(data) {
+      Alert.alert(t("checkYourEmail"), data?.message);
       router.push("/(auth)/reset-pass");
     },
     onError(error: Error) {
-      Alert.alert("Failed", error?.message);
+      Alert.alert(t("resetLinkFailed"), error?.message);
     },
   });
 }
 
 export function useResetPass() {
+  const t = useTranslations("auth.toasts");
   return useMutation({
     mutationFn: resetPass,
     onSuccess() {
-      Alert.alert("Success", "Password reset successfully");
+      Alert.alert(t("passwordReset"));
       router.replace("/(auth)/signin");
     },
     onError(error: Error) {
-      Alert.alert("Reset failed", error?.message);
+      Alert.alert(t("passwordResetFailed"), error?.message);
     },
   });
 }
 
 export function useResendVerifyEmail() {
+  const t = useTranslations("auth.toasts");
   return useMutation({
     mutationFn: resendVerifyEmail,
     onSuccess() {
-      Alert.alert("Sent", "Verification email sent. Please check your inbox.");
+      Alert.alert(t("verificationEmailSent"), t("pleaseCheckEmail"));
     },
     onError(error: Error) {
-      Alert.alert("Failed", error?.message);
+      Alert.alert(t("verificationEmailFailed"), error?.message);
     },
   });
 }
 
 export function useUpdatePassword() {
+  const t = useTranslations("auth.toasts");
   return useMutation({
     mutationFn: updatePassword,
     onSuccess() {
-      Alert.alert("Success", "Password updated successfully");
+      Alert.alert(t("passwordUpdated"));
     },
     onError(error: Error) {
-      Alert.alert("Failed", error?.message);
+      Alert.alert(t("passwordUpdateFailed"), error?.message);
     },
   });
 }
 
 export function useUpdateMobile() {
+  const t = useTranslations("auth.toasts");
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: updateMobile,
     onSuccess() {
-      Alert.alert("Success", "Mobile number updated");
+      Alert.alert(t("mobileUpdated"));
       queryClient.invalidateQueries({ queryKey: ["user-details-mini"] });
     },
     onError(error: Error) {
-      Alert.alert("Failed", error?.message);
+      Alert.alert(t("mobileUpdateFailed"), error?.message);
     },
   });
 }
 
 export function useUpdateEmail() {
+  const t = useTranslations("auth.toasts");
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: updateEmail,
     onSuccess() {
-      Alert.alert("Success", "Check your new email to verify it");
+      Alert.alert(t("emailUpdated"), t("emailUpdateVerifyNote"));
       queryClient.invalidateQueries({ queryKey: ["user-details-mini"] });
     },
     onError(error: Error) {
-      Alert.alert("Failed", error?.message);
+      Alert.alert(t("emailUpdateFailed"), error?.message);
     },
   });
 }

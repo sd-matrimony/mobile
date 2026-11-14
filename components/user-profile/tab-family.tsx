@@ -1,5 +1,7 @@
 import { useState } from "react"
 
+import { useTranslations } from "@/lib/i18n"
+
 import { EditFamilyModal } from "./modals/edit-family"
 import { InfoRow, Section } from "./shared"
 
@@ -10,18 +12,20 @@ type Props = {
 }
 
 export function TabFamily({ user, id, isOwnProfile }: Props) {
+  const t = useTranslations("shared.userProfile.family")
+  const tf = useTranslations("shared.createUserFields.familyDetails")
   const [editOpen, setEditOpen] = useState(false)
 
   return (
     <>
-      <Section title="Family Details" canEdit={isOwnProfile} onEdit={() => setEditOpen(true)}>
-        <InfoRow label="Father" value={user.familyDetails?.fatherName} />
-        <InfoRow label="Father Alive" value={user.familyDetails?.isFatherAlive} />
-        <InfoRow label="Mother" value={user.familyDetails?.motherName} />
-        <InfoRow label="Mother Alive" value={user.familyDetails?.isMotherAlive} />
-        <InfoRow label="Brothers" value={user.familyDetails?.noOfBrothers} />
-        <InfoRow label="Sisters" value={user.familyDetails?.noOfSisters} />
-        <InfoRow label="Birth Order" value={user.familyDetails?.birthOrder} />
+      <Section title={t("cardTitle")} canEdit={isOwnProfile} onEdit={() => setEditOpen(true)}>
+        <InfoRow label={t("fatherName")} value={user.familyDetails?.fatherName} />
+        <InfoRow label={tf("isFatherAlive")} value={user.familyDetails?.isFatherAlive} />
+        <InfoRow label={t("motherName")} value={user.familyDetails?.motherName} />
+        <InfoRow label={tf("isMotherAlive")} value={user.familyDetails?.isMotherAlive} />
+        <InfoRow label={t("noOfBrothers")} value={user.familyDetails?.noOfBrothers} />
+        <InfoRow label={t("noOfSisters")} value={user.familyDetails?.noOfSisters} />
+        <InfoRow label={t("birthOrder")} value={user.familyDetails?.birthOrder} />
       </Section>
 
       {editOpen && (

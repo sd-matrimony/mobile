@@ -1,6 +1,14 @@
 import * as SecureStore from "expo-secure-store";
 
-import { tokenKeys } from "./enums";
+import { localeStorageKey, tokenKeys } from "./enums";
+
+export function getStoredLocale(): string | null {
+  return SecureStore.getItem(localeStorageKey);
+}
+
+export function setStoredLocale(locale: string): void {
+  SecureStore.setItem(localeStorageKey, locale);
+}
 
 export function getToken(): string | null {
   return SecureStore.getItem(tokenKeys.accessToken);

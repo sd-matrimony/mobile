@@ -9,6 +9,7 @@ import { Image } from "expo-image"
 import { sendApiReq, endPoints } from "@/services"
 import { useStaticsAsOptions } from "@/hooks/use-general"
 import { useUpdateProfile } from "@/hooks/use-user"
+import { useTranslations } from "@/lib/i18n"
 import { getUserDetails } from "@/actions"
 
 import { Select } from "@/components/ui/select"
@@ -23,6 +24,7 @@ type Props = {
 }
 
 export function EditHoroscopeModal({ user, id, onClose }: Props) {
+  const t = useTranslations()
   const [pendingPicUri, setPendingPicUri] = useState<string | null>(null)
   const [isUploadingPic, setIsUploadingPic] = useState(false)
 
@@ -72,7 +74,7 @@ export function EditHoroscopeModal({ user, id, onClose }: Props) {
         const newUrl = fresh?.images?.[fresh.images?.length - 1]
         if (newUrl) vedicHoroscopePic = newUrl
       } catch {
-        Alert.alert("Upload failed", "Could not upload horoscope chart. Other changes will still be saved.")
+        Alert.alert(t("user.toasts.imagesUpdateFailed"))
       } finally {
         setIsUploadingPic(false)
       }
@@ -97,28 +99,28 @@ export function EditHoroscopeModal({ user, id, onClose }: Props) {
   const currentPic = pendingPicUri ?? user.vedicHoroscope?.vedicHoroscopePic
 
   return (
-    <EditSheet title="Edit Horoscope" visible onClose={onClose} onSave={save} loading={isPending || isUploadingPic}>
+    <EditSheet title={t("shared.userProfile.horoscope.editTitle")} visible onClose={onClose} onSave={save} loading={isPending || isUploadingPic}>
       <Controller control={control} name="nakshatra" render={({ field }) => (
-        <FormField label="Nakshatra">
-          <Select value={field.value} onValueChange={field.onChange} options={nakshatraOptions} placeholder="Select nakshatra" />
+        <FormField label={t("shared.userProfile.horoscope.fields.nakshatra")}>
+          <Select value={field.value} onValueChange={field.onChange} options={nakshatraOptions} placeholder={t("common.selectPlaceholder", { label: t("shared.userProfile.horoscope.fields.nakshatra") })} />
         </FormField>
       )} />
       <Controller control={control} name="rasi" render={({ field }) => (
-        <FormField label="Rasi">
-          <Select value={field.value} onValueChange={field.onChange} options={rasiOptions} placeholder="Select rasi" />
+        <FormField label={t("shared.userProfile.horoscope.fields.rasi")}>
+          <Select value={field.value} onValueChange={field.onChange} options={rasiOptions} placeholder={t("common.selectPlaceholder", { label: t("shared.userProfile.horoscope.fields.rasi") })} />
         </FormField>
       )} />
       <Controller control={control} name="lagna" render={({ field }) => (
-        <FormField label="Lagna"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. Aries" /></FormField>
+        <FormField label={t("shared.userProfile.horoscope.fields.lagna")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.horoscope.fields.lagna")} /></FormField>
       )} />
       <Controller control={control} name="dashaPeriod" render={({ field }) => (
-        <FormField label="Dasha Period"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. Saturn" /></FormField>
+        <FormField label={t("shared.userProfile.horoscope.fields.dashaPeriod")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.horoscope.fields.dashaPeriod")} /></FormField>
       )} />
       <Controller control={control} name="dosham" render={({ field }) => (
-        <FormField label="Dosham"><Input value={field.value} onChangeText={field.onChange} placeholder="e.g. No dosham" /></FormField>
+        <FormField label={t("shared.userProfile.horoscope.fields.dosham")}><Input value={field.value} onChangeText={field.onChange} placeholder={t("shared.userProfile.horoscope.fields.dosham")} /></FormField>
       )} />
 
-      <FormField label="Horoscope Chart">
+      <FormField label={t("shared.userProfile.horoscope.fields.image")}>
         <Pressable
           onPress={pickHoroscopePic}
           style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1.5, borderColor: "#e5e7eb", borderStyle: "dashed" }}
@@ -128,13 +130,13 @@ export function EditHoroscopeModal({ user, id, onClose }: Props) {
               <Image source={{ uri: currentPic }} style={{ width: "100%", height: 160 }} contentFit="contain" />
               <View style={{ position: "absolute", bottom: 8, right: 8, backgroundColor: "rgba(0,0,0,0.5)", borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4, flexDirection: "row", alignItems: "center", gap: 4 }}>
                 <Ionicons name="camera-outline" size={14} color="#fff" />
-                <Text style={{ color: "#fff", fontSize: 12 }}>Change</Text>
+                <Text style={{ color: "#fff", fontSize: 12 }}>{t("common.edit")}</Text>
               </View>
             </View>
           ) : (
             <View style={{ height: 120, alignItems: "center", justifyContent: "center", gap: 8 }}>
               <Ionicons name="cloud-upload-outline" size={28} color="#9ca3af" />
-              <Text style={{ color: "#9ca3af", fontSize: 13 }}>Tap to upload horoscope chart</Text>
+              <Text style={{ color: "#9ca3af", fontSize: 13 }}>{t("shared.userProfile.horoscope.fields.image")}</Text>
             </View>
           )}
         </Pressable>
