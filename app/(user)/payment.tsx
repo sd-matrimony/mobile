@@ -10,16 +10,16 @@ import { Select } from "@/components/ui/select"
 import { useTranslations } from "@/lib/i18n"
 
 const planPrices: Record<subscribedToT, number> = {
-  basic: 1_500,
-  gold: 3_200,
-  diamond: 5_500,
-  platinum: 7_000,
+  basic: 1_999,
+  gold: 3_999,
+  diamond: 5_999,
+  platinum: 7_999,
 }
 
 const profilesCount: Record<subscribedToT, number> = {
-  basic: 20,
-  gold: 45,
-  diamond: 70,
+  basic: 25,
+  gold: 50,
+  diamond: 75,
   platinum: 100,
 }
 
@@ -54,7 +54,7 @@ type PlanInfo = {
 }
 
 const planDetails: Record<subscribedToT, PlanInfo> = {
-  basic: { name: "Basic", iconName: "star-outline", color: "#6b7280" },
+  basic: { name: "Silver", iconName: "star-outline", color: "#6b7280" },
   gold: { name: "Gold", iconName: "star", color: "#f59e0b" },
   diamond: { name: "Diamond", iconName: "diamond-outline", color: "#3b82f6" },
   platinum: { name: "Platinum", iconName: "trophy-outline", color: "#8b5cf6" },
