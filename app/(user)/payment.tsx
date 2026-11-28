@@ -5,6 +5,7 @@ import { Ionicons } from "@expo/vector-icons"
 import * as WebBrowser from "expo-web-browser"
 
 import { useCreateOrder, useVerifyPayment } from "@/hooks/use-payment"
+import { useCurrentPlan } from "@/hooks/use-user"
 import { Button } from "@/components/ui/button"
 import { Select } from "@/components/ui/select"
 import { useTranslations } from "@/lib/i18n"
@@ -87,6 +88,9 @@ function PaymentScreen() {
   const [isAssisted, setIsAssisted] = useState(false)
   const [assistedMonths, setAssistedMonths] = useState(1)
 
+  const { data: currentPlan } = useCurrentPlan()
+  const activeUntil = currentPlan?.expiryDate && new Date(currentPlan.expiryDate) > new Date() ? new Date(currentPlan.expiryDate) : null
+
   const { mutateAsync: createOrder, isPending: isCreating } = useCreateOrder()
   const { mutate: verifyPayment, isPending: isVerifying } = useVerifyPayment()
 
@@ -119,12 +123,7 @@ function PaymentScreen() {
     const result = await WebBrowser.openBrowserAsync(data.redirectUrl)
 
     if (result.type === "cancel" || result.type === "dismiss") {
-      verifyPayment({
-        ...payload,
-        amount: data.amount,
-        orderId: data.orderId,
-        merchantOrderId: data.merchantOrderId,
-      })
+      verifyPayment({ merchantOrderId: data.merchantOrderId })
     }
   }
 
@@ -285,6 +284,13 @@ function PaymentScreen() {
             <Text className="text-xs text-gray-400">• {t("payment.assistedServicesLine", { value: isAssisted ? months(assistedMonths) : t("payment.notOpted") })}</Text>
           </View>
         </View>
+
+        {
+          activeUntil &&
+          <Text className="text-xs text-amber-800 bg-amber-50 rounded-lg p-3 mb-3">
+            {t("payment.activePlanNote", { date: activeUntil.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) })}
+          </Text>
+        }
 
         <Button
           onPress={handlePayment}
