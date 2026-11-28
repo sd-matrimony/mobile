@@ -10,6 +10,13 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useTranslations } from "@/lib/i18n"
 
+const planNames: Record<subscribedToT, string> = {
+  basic: "Silver",
+  gold: "Gold",
+  diamond: "Diamond",
+  platinum: "Platinum",
+}
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <View className="mb-6">
@@ -207,7 +214,7 @@ function AccountScreen() {
           </View>
           <View>
             <Text className="text-xs text-gray-400 mb-0.5">{t("user.account.plan.title")}</Text>
-            <Text className="text-gray-900 capitalize">{user?.currentPlan?.subscribedTo ?? "—"}</Text>
+            <Text className="text-gray-900">{user?.currentPlan?.subscribedTo ? planNames[user.currentPlan.subscribedTo] : "—"}</Text>
           </View>
         </Section>
 
